@@ -1,0 +1,19 @@
+{
+  "model_name": "unet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9218,
+  "mean_dice_rv": 0.879,
+  "mean_dice_myo": 0.8755,
+  "mean_dice_foreground": 0.8921,
+  "mean_iou_foreground": 0.8127,
+  "mean_sensitivity": 0.9019,
+  "mean_specificity": 0.9988,
+  "mean_hd95_lv": 9.23,
+  "mean_hd95_rv": 6.54,
+  "mean_hd95_myo": 3.69,
+  "mean_hd95": 6.48,
+  "edv_mae_ml": 6.59,
+  "esv_mae_ml": 8.02,
+  "ef_mae_percent": 3.83,
+  "ef_mean_bias_percent": -2.71
+}

@@ -1,0 +1,7815 @@
+{
+  "cohort_statistics": {
+    "total_audited": 150,
+    "corrupted_count": 0,
+    "corrupted_details": [],
+    "lvedv_mean_ml": 168.6,
+    "lvedv_std_ml": 72.95,
+    "lvesv_mean_ml": 98.9,
+    "lvesv_std_ml": 78.5,
+    "lvef_mean_percent": 47.84,
+    "lvef_std_percent": 20.67
+  },
+  "patient_audits": {
+    "patient001": {
+      "patient_id": "patient001",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 295.508,
+        "lvesv_ml": 225.61,
+        "lvsv_ml": 69.897,
+        "lvef_percent": 23.653,
+        "rvedv_ml": 139.722,
+        "rvesv_ml": 59.546,
+        "rvsv_ml": 80.176,
+        "rvef_percent": 57.382,
+        "myo_edv_ml": 164.258,
+        "myo_esv_ml": 195.068
+      }
+    },
+    "patient002": {
+      "patient_id": "patient002",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        232,
+        256,
+        10
+      ],
+      "es_shape": [
+        232,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 265.744,
+        "lvesv_ml": 188.303,
+        "lvsv_ml": 77.441,
+        "lvef_percent": 29.141,
+        "rvedv_ml": 94.432,
+        "rvesv_ml": 28.823,
+        "rvsv_ml": 65.609,
+        "rvef_percent": 69.477,
+        "myo_edv_ml": 160.434,
+        "myo_esv_ml": 192.565
+      }
+    },
+    "patient003": {
+      "patient_id": "patient003",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 15,
+      "ed_shape": [
+        256,
+        256,
+        10
+      ],
+      "es_shape": [
+        256,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 276.709,
+        "lvesv_ml": 241.089,
+        "lvsv_ml": 35.62,
+        "lvef_percent": 12.873,
+        "rvedv_ml": 192.334,
+        "rvesv_ml": 174.585,
+        "rvsv_ml": 17.749,
+        "rvef_percent": 9.228,
+        "myo_edv_ml": 191.846,
+        "myo_esv_ml": 201.074
+      }
+    },
+    "patient004": {
+      "patient_id": "patient004",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 15,
+      "ed_shape": [
+        232,
+        256,
+        10
+      ],
+      "es_shape": [
+        232,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 260.847,
+        "lvesv_ml": 226.472,
+        "lvsv_ml": 34.375,
+        "lvef_percent": 13.178,
+        "rvedv_ml": 106.264,
+        "rvesv_ml": 84.544,
+        "rvsv_ml": 21.72,
+        "rvef_percent": 20.44,
+        "myo_edv_ml": 168.452,
+        "myo_esv_ml": 174.957
+      }
+    },
+    "patient005": {
+      "patient_id": "patient005",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 290.797,
+        "lvesv_ml": 224.095,
+        "lvsv_ml": 66.702,
+        "lvef_percent": 22.938,
+        "rvedv_ml": 170.464,
+        "rvesv_ml": 74.553,
+        "rvsv_ml": 95.911,
+        "rvef_percent": 56.264,
+        "myo_edv_ml": 201.393,
+        "myo_esv_ml": 232.262
+      }
+    },
+    "patient006": {
+      "patient_id": "patient006",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 16,
+      "ed_shape": [
+        232,
+        256,
+        11
+      ],
+      "es_shape": [
+        232,
+        256,
+        11
+      ],
+      "ed_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.030899,
+      "es_voxel_volume_ml": 0.030899,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 331.794,
+        "lvesv_ml": 284.148,
+        "lvsv_ml": 47.646,
+        "lvef_percent": 14.36,
+        "rvedv_ml": 256.617,
+        "rvesv_ml": 161.571,
+        "rvsv_ml": 95.045,
+        "rvef_percent": 37.038,
+        "myo_edv_ml": 192.563,
+        "myo_esv_ml": 180.389
+      }
+    },
+    "patient007": {
+      "patient_id": "patient007",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        222,
+        224,
+        10
+      ],
+      "es_shape": [
+        222,
+        224,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.035156,
+      "es_voxel_volume_ml": 0.035156,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 309.727,
+        "lvesv_ml": 277.277,
+        "lvsv_ml": 32.449,
+        "lvef_percent": 10.477,
+        "rvedv_ml": 294.293,
+        "rvesv_ml": 213.996,
+        "rvsv_ml": 80.297,
+        "rvef_percent": 27.285,
+        "myo_edv_ml": 183.691,
+        "myo_esv_ml": 183.973
+      }
+    },
+    "patient008": {
+      "patient_id": "patient008",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        200,
+        256,
+        10
+      ],
+      "es_shape": [
+        200,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 284.229,
+        "lvesv_ml": 235.986,
+        "lvsv_ml": 48.242,
+        "lvef_percent": 16.973,
+        "rvedv_ml": 163.574,
+        "rvesv_ml": 85.425,
+        "rvsv_ml": 78.149,
+        "rvef_percent": 47.776,
+        "myo_edv_ml": 158.325,
+        "myo_esv_ml": 182.886
+      }
+    },
+    "patient009": {
+      "patient_id": "patient009",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        208,
+        256,
+        10
+      ],
+      "es_shape": [
+        208,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 265.241,
+        "lvesv_ml": 225.52,
+        "lvsv_ml": 39.721,
+        "lvef_percent": 14.975,
+        "rvedv_ml": 82.787,
+        "rvesv_ml": 61.964,
+        "rvsv_ml": 20.823,
+        "rvef_percent": 25.152,
+        "myo_edv_ml": 188.136,
+        "myo_esv_ml": 208.155
+      }
+    },
+    "patient010": {
+      "patient_id": "patient010",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        208,
+        256,
+        10
+      ],
+      "es_shape": [
+        208,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 297.949,
+        "lvesv_ml": 265.894,
+        "lvsv_ml": 32.056,
+        "lvef_percent": 10.759,
+        "rvedv_ml": 261.792,
+        "rvesv_ml": 198.486,
+        "rvsv_ml": 63.306,
+        "rvef_percent": 24.182,
+        "myo_edv_ml": 164.307,
+        "myo_esv_ml": 160.449
+      }
+    },
+    "patient011": {
+      "patient_id": "patient011",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 237.018,
+        "lvesv_ml": 207.845,
+        "lvsv_ml": 29.173,
+        "lvef_percent": 12.308,
+        "rvedv_ml": 156.881,
+        "rvesv_ml": 131.454,
+        "rvsv_ml": 25.427,
+        "rvef_percent": 16.208,
+        "myo_edv_ml": 132.688,
+        "myo_esv_ml": 137.095
+      }
+    },
+    "patient012": {
+      "patient_id": "patient012",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        184,
+        256,
+        10
+      ],
+      "es_shape": [
+        184,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 308.691,
+        "lvesv_ml": 233.276,
+        "lvsv_ml": 75.415,
+        "lvef_percent": 24.431,
+        "rvedv_ml": 99.756,
+        "rvesv_ml": 51.66,
+        "rvsv_ml": 48.096,
+        "rvef_percent": 48.213,
+        "myo_edv_ml": 159.985,
+        "myo_esv_ml": 141.65
+      }
+    },
+    "patient013": {
+      "patient_id": "patient013",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 268.364,
+        "lvesv_ml": 185.538,
+        "lvsv_ml": 82.826,
+        "lvef_percent": 30.863,
+        "rvedv_ml": 131.289,
+        "rvesv_ml": 97.803,
+        "rvsv_ml": 33.485,
+        "rvef_percent": 25.505,
+        "myo_edv_ml": 212.798,
+        "myo_esv_ml": 248.414
+      }
+    },
+    "patient014": {
+      "patient_id": "patient014",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 334.14,
+        "lvesv_ml": 286.681,
+        "lvsv_ml": 47.459,
+        "lvef_percent": 14.203,
+        "rvedv_ml": 240.567,
+        "rvesv_ml": 181.276,
+        "rvsv_ml": 59.291,
+        "rvef_percent": 24.646,
+        "myo_edv_ml": 156.359,
+        "myo_esv_ml": 169.276
+      }
+    },
+    "patient015": {
+      "patient_id": "patient015",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 194.809,
+        "lvesv_ml": 144.677,
+        "lvsv_ml": 50.132,
+        "lvef_percent": 25.734,
+        "rvedv_ml": 112.321,
+        "rvesv_ml": 59.74,
+        "rvsv_ml": 52.581,
+        "rvef_percent": 46.813,
+        "myo_edv_ml": 114.825,
+        "myo_esv_ml": 137.032
+      }
+    },
+    "patient016": {
+      "patient_id": "patient016",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        192,
+        256,
+        10
+      ],
+      "es_shape": [
+        192,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 374.376,
+        "lvesv_ml": 334.457,
+        "lvsv_ml": 39.919,
+        "lvef_percent": 10.663,
+        "rvedv_ml": 252.759,
+        "rvesv_ml": 174.613,
+        "rvsv_ml": 78.147,
+        "rvef_percent": 30.917,
+        "myo_edv_ml": 162.309,
+        "myo_esv_ml": 175.031
+      }
+    },
+    "patient017": {
+      "patient_id": "patient017",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 351.978,
+        "lvesv_ml": 303.882,
+        "lvsv_ml": 48.096,
+        "lvef_percent": 13.664,
+        "rvedv_ml": 295.117,
+        "rvesv_ml": 262.817,
+        "rvsv_ml": 32.3,
+        "rvef_percent": 10.945,
+        "myo_edv_ml": 136.938,
+        "myo_esv_ml": 146.265
+      }
+    },
+    "patient018": {
+      "patient_id": "patient018",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 197.818,
+        "lvesv_ml": 152.808,
+        "lvsv_ml": 45.011,
+        "lvef_percent": 22.753,
+        "rvedv_ml": 168.565,
+        "rvesv_ml": 140.677,
+        "rvsv_ml": 27.889,
+        "rvef_percent": 16.545,
+        "myo_edv_ml": 92.021,
+        "myo_esv_ml": 94.358
+      }
+    },
+    "patient019": {
+      "patient_id": "patient019",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        11
+      ],
+      "es_shape": [
+        216,
+        256,
+        11
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 321.736,
+        "lvesv_ml": 233.416,
+        "lvsv_ml": 88.32,
+        "lvef_percent": 27.451,
+        "rvedv_ml": 172.42,
+        "rvesv_ml": 106.723,
+        "rvsv_ml": 65.697,
+        "rvef_percent": 38.103,
+        "myo_edv_ml": 179.919,
+        "myo_esv_ml": 205.362
+      }
+    },
+    "patient020": {
+      "patient_id": "patient020",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        208,
+        256,
+        8
+      ],
+      "es_shape": [
+        208,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.030899,
+      "es_voxel_volume_ml": 0.030899,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 223.739,
+        "lvesv_ml": 185.054,
+        "lvsv_ml": 38.685,
+        "lvef_percent": 17.29,
+        "rvedv_ml": 168.956,
+        "rvesv_ml": 162.312,
+        "rvsv_ml": 6.643,
+        "rvef_percent": 3.932,
+        "myo_edv_ml": 120.351,
+        "myo_esv_ml": 132.093
+      }
+    },
+    "patient021": {
+      "patient_id": "patient021",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        240,
+        256,
+        10
+      ],
+      "es_shape": [
+        240,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6797,
+        1.6797,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6797,
+        1.6797,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.028214,
+      "es_voxel_volume_ml": 0.028214,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 173.852,
+        "lvesv_ml": 56.399,
+        "lvsv_ml": 117.453,
+        "lvef_percent": 67.559,
+        "rvedv_ml": 161.748,
+        "rvesv_ml": 55.016,
+        "rvsv_ml": 106.732,
+        "rvef_percent": 65.986,
+        "myo_edv_ml": 245.768,
+        "myo_esv_ml": 269.919
+      }
+    },
+    "patient022": {
+      "patient_id": "patient022",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        200,
+        256,
+        7
+      ],
+      "es_shape": [
+        200,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 71.745,
+        "lvesv_ml": 25.154,
+        "lvsv_ml": 46.591,
+        "lvef_percent": 64.939,
+        "rvedv_ml": 59.88,
+        "rvesv_ml": 33.44,
+        "rvsv_ml": 26.44,
+        "rvef_percent": 44.154,
+        "myo_edv_ml": 70.46,
+        "myo_esv_ml": 81.0
+      }
+    },
+    "patient023": {
+      "patient_id": "patient023",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 75.452,
+        "lvesv_ml": 24.19,
+        "lvsv_ml": 51.262,
+        "lvef_percent": 67.94,
+        "rvedv_ml": 64.694,
+        "rvesv_ml": 32.942,
+        "rvsv_ml": 31.752,
+        "rvef_percent": 49.08,
+        "myo_edv_ml": 139.791,
+        "myo_esv_ml": 159.364
+      }
+    },
+    "patient024": {
+      "patient_id": "patient024",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        208,
+        256,
+        8
+      ],
+      "es_shape": [
+        208,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 95.044,
+        "lvesv_ml": 26.514,
+        "lvsv_ml": 68.53,
+        "lvef_percent": 72.104,
+        "rvedv_ml": 89.478,
+        "rvesv_ml": 40.918,
+        "rvsv_ml": 48.56,
+        "rvef_percent": 54.27,
+        "myo_edv_ml": 129.59,
+        "myo_esv_ml": 165.088
+      }
+    },
+    "patient025": {
+      "patient_id": "patient025",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        256,
+        256,
+        9
+      ],
+      "es_shape": [
+        256,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 166.826,
+        "lvesv_ml": 61.758,
+        "lvsv_ml": 105.068,
+        "lvef_percent": 62.98,
+        "rvedv_ml": 160.826,
+        "rvesv_ml": 50.244,
+        "rvsv_ml": 110.582,
+        "rvef_percent": 68.759,
+        "myo_edv_ml": 176.677,
+        "myo_esv_ml": 192.565
+      }
+    },
+    "patient026": {
+      "patient_id": "patient026",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 151.891,
+        "lvesv_ml": 75.908,
+        "lvsv_ml": 75.983,
+        "lvef_percent": 50.025,
+        "rvedv_ml": 126.582,
+        "rvesv_ml": 52.73,
+        "rvsv_ml": 73.852,
+        "rvef_percent": 58.343,
+        "myo_edv_ml": 259.053,
+        "myo_esv_ml": 266.249
+      }
+    },
+    "patient027": {
+      "patient_id": "patient027",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 130.975,
+        "lvesv_ml": 39.777,
+        "lvsv_ml": 91.198,
+        "lvef_percent": 69.63,
+        "rvedv_ml": 104.339,
+        "rvesv_ml": 40.207,
+        "rvsv_ml": 64.132,
+        "rvef_percent": 61.465,
+        "myo_edv_ml": 196.21,
+        "myo_esv_ml": 219.781
+      }
+    },
+    "patient028": {
+      "patient_id": "patient028",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        224,
+        256,
+        10
+      ],
+      "es_shape": [
+        224,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 122.046,
+        "lvesv_ml": 38.062,
+        "lvsv_ml": 83.984,
+        "lvef_percent": 68.814,
+        "rvedv_ml": 160.913,
+        "rvesv_ml": 66.455,
+        "rvsv_ml": 94.458,
+        "rvef_percent": 58.701,
+        "myo_edv_ml": 190.308,
+        "myo_esv_ml": 225.024
+      }
+    },
+    "patient029": {
+      "patient_id": "patient029",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        192,
+        256,
+        11
+      ],
+      "es_shape": [
+        192,
+        256,
+        11
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 157.106,
+        "lvesv_ml": 28.487,
+        "lvsv_ml": 128.62,
+        "lvef_percent": 81.868,
+        "rvedv_ml": 115.666,
+        "rvesv_ml": 52.711,
+        "rvsv_ml": 62.955,
+        "rvef_percent": 54.428,
+        "myo_edv_ml": 196.771,
+        "myo_esv_ml": 194.416
+      }
+    },
+    "patient030": {
+      "patient_id": "patient030",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 76.204,
+        "lvesv_ml": 19.364,
+        "lvsv_ml": 56.84,
+        "lvef_percent": 74.589,
+        "rvedv_ml": 73.405,
+        "rvesv_ml": 10.319,
+        "rvsv_ml": 63.086,
+        "rvef_percent": 85.942,
+        "myo_edv_ml": 135.551,
+        "myo_esv_ml": 159.719
+      }
+    },
+    "patient031": {
+      "patient_id": "patient031",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 173.097,
+        "lvesv_ml": 46.888,
+        "lvsv_ml": 126.209,
+        "lvef_percent": 72.912,
+        "rvedv_ml": 131.894,
+        "rvesv_ml": 53.784,
+        "rvsv_ml": 78.109,
+        "rvef_percent": 59.221,
+        "myo_edv_ml": 187.925,
+        "myo_esv_ml": 208.351
+      }
+    },
+    "patient032": {
+      "patient_id": "patient032",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        240,
+        256,
+        10
+      ],
+      "es_shape": [
+        240,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 150.22,
+        "lvesv_ml": 30.127,
+        "lvsv_ml": 120.093,
+        "lvef_percent": 79.945,
+        "rvedv_ml": 172.949,
+        "rvesv_ml": 48.096,
+        "rvsv_ml": 124.854,
+        "rvef_percent": 72.191,
+        "myo_edv_ml": 189.233,
+        "myo_esv_ml": 214.819
+      }
+    },
+    "patient033": {
+      "patient_id": "patient033",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 140.332,
+        "lvesv_ml": 40.039,
+        "lvsv_ml": 100.293,
+        "lvef_percent": 71.468,
+        "rvedv_ml": 111.475,
+        "rvesv_ml": 37.256,
+        "rvsv_ml": 74.219,
+        "rvef_percent": 66.579,
+        "myo_edv_ml": 140.161,
+        "myo_esv_ml": 150.781
+      }
+    },
+    "patient034": {
+      "patient_id": "patient034",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 16,
+      "ed_shape": [
+        224,
+        256,
+        10
+      ],
+      "es_shape": [
+        224,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 145.63,
+        "lvesv_ml": 33.154,
+        "lvsv_ml": 112.476,
+        "lvef_percent": 77.234,
+        "rvedv_ml": 111.865,
+        "rvesv_ml": 30.103,
+        "rvsv_ml": 81.763,
+        "rvef_percent": 73.09,
+        "myo_edv_ml": 237.012,
+        "myo_esv_ml": 298.291
+      }
+    },
+    "patient035": {
+      "patient_id": "patient035",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        208,
+        256,
+        13
+      ],
+      "es_shape": [
+        208,
+        256,
+        13
+      ],
+      "ed_zooms_mm": [
+        1.6797,
+        1.6797,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6797,
+        1.6797,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014107,
+      "es_voxel_volume_ml": 0.014107,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 105.716,
+        "lvesv_ml": 35.084,
+        "lvsv_ml": 70.633,
+        "lvef_percent": 66.813,
+        "rvedv_ml": 144.538,
+        "rvesv_ml": 48.316,
+        "rvsv_ml": 96.222,
+        "rvef_percent": 66.572,
+        "myo_edv_ml": 104.56,
+        "myo_esv_ml": 153.947
+      }
+    },
+    "patient036": {
+      "patient_id": "patient036",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 143.613,
+        "lvesv_ml": 58.302,
+        "lvsv_ml": 85.312,
+        "lvef_percent": 59.404,
+        "rvedv_ml": 124.855,
+        "rvesv_ml": 53.393,
+        "rvsv_ml": 71.462,
+        "rvef_percent": 57.236,
+        "myo_edv_ml": 118.964,
+        "myo_esv_ml": 163.187
+      }
+    },
+    "patient037": {
+      "patient_id": "patient037",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        7
+      ],
+      "es_shape": [
+        216,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.035156,
+      "es_voxel_volume_ml": 0.035156,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 64.688,
+        "lvesv_ml": 22.324,
+        "lvsv_ml": 42.363,
+        "lvef_percent": 65.489,
+        "rvedv_ml": 70.875,
+        "rvesv_ml": 38.496,
+        "rvsv_ml": 32.379,
+        "rvef_percent": 45.684,
+        "myo_edv_ml": 105.047,
+        "myo_esv_ml": 122.52
+      }
+    },
+    "patient038": {
+      "patient_id": "patient038",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        276,
+        384,
+        8
+      ],
+      "es_shape": [
+        276,
+        384,
+        8
+      ],
+      "ed_zooms_mm": [
+        0.8333,
+        0.8333,
+        10.0
+      ],
+      "es_zooms_mm": [
+        0.8333,
+        0.8333,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.006944,
+      "es_voxel_volume_ml": 0.006944,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 141.528,
+        "lvesv_ml": 66.944,
+        "lvsv_ml": 74.583,
+        "lvef_percent": 52.699,
+        "rvedv_ml": 105.243,
+        "rvesv_ml": 62.903,
+        "rvsv_ml": 42.34,
+        "rvef_percent": 40.231,
+        "myo_edv_ml": 147.493,
+        "myo_esv_ml": 160.396
+      }
+    },
+    "patient039": {
+      "patient_id": "patient039",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        208,
+        256,
+        9
+      ],
+      "es_shape": [
+        208,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.026916,
+      "es_voxel_volume_ml": 0.026916,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 148.363,
+        "lvesv_ml": 41.963,
+        "lvsv_ml": 106.4,
+        "lvef_percent": 71.716,
+        "rvedv_ml": 146.882,
+        "rvesv_ml": 51.383,
+        "rvsv_ml": 95.499,
+        "rvef_percent": 65.017,
+        "myo_edv_ml": 158.51,
+        "myo_esv_ml": 222.975
+      }
+    },
+    "patient040": {
+      "patient_id": "patient040",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        208,
+        256,
+        10
+      ],
+      "es_shape": [
+        208,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 148.266,
+        "lvesv_ml": 73.439,
+        "lvsv_ml": 74.827,
+        "lvef_percent": 50.468,
+        "rvedv_ml": 127.752,
+        "rvesv_ml": 64.118,
+        "rvsv_ml": 63.634,
+        "rvef_percent": 49.81,
+        "myo_edv_ml": 243.232,
+        "myo_esv_ml": 285.338
+      }
+    },
+    "patient041": {
+      "patient_id": "patient041",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        154,
+        224,
+        6
+      ],
+      "es_shape": [
+        154,
+        224,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.7857,
+        1.7857,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7857,
+        1.7857,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.031888,
+      "es_voxel_volume_ml": 0.031888,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 103.603,
+        "lvesv_ml": 66.231,
+        "lvsv_ml": 37.372,
+        "lvef_percent": 36.073,
+        "rvedv_ml": 87.213,
+        "rvesv_ml": 47.672,
+        "rvsv_ml": 39.541,
+        "rvef_percent": 45.338,
+        "myo_edv_ml": 84.98,
+        "myo_esv_ml": 98.437
+      }
+    },
+    "patient042": {
+      "patient_id": "patient042",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 16,
+      "ed_shape": [
+        232,
+        256,
+        9
+      ],
+      "es_shape": [
+        232,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.030899,
+      "es_voxel_volume_ml": 0.030899,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 211.597,
+        "lvesv_ml": 141.61,
+        "lvsv_ml": 69.986,
+        "lvef_percent": 33.075,
+        "rvedv_ml": 172.757,
+        "rvesv_ml": 71.624,
+        "rvsv_ml": 101.133,
+        "rvef_percent": 58.54,
+        "myo_edv_ml": 128.54,
+        "myo_esv_ml": 148.624
+      }
+    },
+    "patient043": {
+      "patient_id": "patient043",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        174,
+        224,
+        12
+      ],
+      "es_shape": [
+        174,
+        224,
+        12
+      ],
+      "ed_zooms_mm": [
+        1.9196,
+        1.9196,
+        6.5
+      ],
+      "es_zooms_mm": [
+        1.9196,
+        1.9196,
+        6.5
+      ],
+      "ed_voxel_volume_ml": 0.023953,
+      "es_voxel_volume_ml": 0.023953,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 158.758,
+        "lvesv_ml": 106.23,
+        "lvsv_ml": 52.528,
+        "lvef_percent": 33.087,
+        "rvedv_ml": 114.374,
+        "rvesv_ml": 55.402,
+        "rvsv_ml": 58.971,
+        "rvef_percent": 51.56,
+        "myo_edv_ml": 92.289,
+        "myo_esv_ml": 106.877
+      }
+    },
+    "patient044": {
+      "patient_id": "patient044",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 104.058,
+        "lvesv_ml": 63.347,
+        "lvsv_ml": 40.711,
+        "lvef_percent": 39.123,
+        "rvedv_ml": 92.077,
+        "rvesv_ml": 33.982,
+        "rvsv_ml": 58.095,
+        "rvef_percent": 63.094,
+        "myo_edv_ml": 89.385,
+        "myo_esv_ml": 109.872
+      }
+    },
+    "patient045": {
+      "patient_id": "patient045",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        208,
+        256,
+        8
+      ],
+      "es_shape": [
+        208,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 225.684,
+        "lvesv_ml": 158.643,
+        "lvsv_ml": 67.041,
+        "lvef_percent": 29.706,
+        "rvedv_ml": 152.124,
+        "rvesv_ml": 84.692,
+        "rvsv_ml": 67.432,
+        "rvef_percent": 44.327,
+        "myo_edv_ml": 115.332,
+        "myo_esv_ml": 137.842
+      }
+    },
+    "patient046": {
+      "patient_id": "patient046",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 205.444,
+        "lvesv_ml": 118.774,
+        "lvsv_ml": 86.67,
+        "lvef_percent": 42.187,
+        "rvedv_ml": 179.663,
+        "rvesv_ml": 80.273,
+        "rvsv_ml": 99.39,
+        "rvef_percent": 55.32,
+        "myo_edv_ml": 149.097,
+        "myo_esv_ml": 178.931
+      }
+    },
+    "patient047": {
+      "patient_id": "patient047",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        256,
+        208,
+        9
+      ],
+      "es_shape": [
+        256,
+        208,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.6797,
+        1.6797,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6797,
+        1.6797,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.028214,
+      "es_voxel_volume_ml": 0.028214,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 204.661,
+        "lvesv_ml": 170.41,
+        "lvsv_ml": 34.251,
+        "lvef_percent": 16.736,
+        "rvedv_ml": 125.071,
+        "rvesv_ml": 60.828,
+        "rvsv_ml": 64.242,
+        "rvef_percent": 51.365,
+        "myo_edv_ml": 133.873,
+        "myo_esv_ml": 153.538
+      }
+    },
+    "patient048": {
+      "patient_id": "patient048",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        208,
+        256,
+        8
+      ],
+      "es_shape": [
+        208,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 158.154,
+        "lvesv_ml": 106.763,
+        "lvsv_ml": 51.392,
+        "lvef_percent": 32.495,
+        "rvedv_ml": 71.484,
+        "rvesv_ml": 25.684,
+        "rvsv_ml": 45.801,
+        "rvef_percent": 64.071,
+        "myo_edv_ml": 130.859,
+        "myo_esv_ml": 153.638
+      }
+    },
+    "patient049": {
+      "patient_id": "patient049",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        256,
+        216,
+        7
+      ],
+      "es_shape": [
+        256,
+        216,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 121.498,
+        "lvesv_ml": 96.189,
+        "lvsv_ml": 25.309,
+        "lvef_percent": 20.831,
+        "rvedv_ml": 47.366,
+        "rvesv_ml": 12.972,
+        "rvsv_ml": 34.393,
+        "rvef_percent": 72.612,
+        "myo_edv_ml": 87.722,
+        "myo_esv_ml": 97.684
+      }
+    },
+    "patient050": {
+      "patient_id": "patient050",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        248,
+        256,
+        10
+      ],
+      "es_shape": [
+        248,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 260.193,
+        "lvesv_ml": 217.407,
+        "lvsv_ml": 42.786,
+        "lvef_percent": 16.444,
+        "rvedv_ml": 89.03,
+        "rvesv_ml": 24.487,
+        "rvsv_ml": 64.544,
+        "rvef_percent": 72.496,
+        "myo_edv_ml": 137.386,
+        "myo_esv_ml": 164.565
+      }
+    },
+    "patient051": {
+      "patient_id": "patient051",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        224,
+        256,
+        10
+      ],
+      "es_shape": [
+        224,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.026916,
+      "es_voxel_volume_ml": 0.026916,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 212.074,
+        "lvesv_ml": 119.697,
+        "lvsv_ml": 92.377,
+        "lvef_percent": 43.559,
+        "rvedv_ml": 142.199,
+        "rvesv_ml": 66.941,
+        "rvsv_ml": 75.258,
+        "rvef_percent": 52.924,
+        "myo_edv_ml": 132.913,
+        "myo_esv_ml": 141.472
+      }
+    },
+    "patient052": {
+      "patient_id": "patient052",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 165.496,
+        "lvesv_ml": 109.773,
+        "lvsv_ml": 55.724,
+        "lvef_percent": 33.671,
+        "rvedv_ml": 160.627,
+        "rvesv_ml": 93.93,
+        "rvsv_ml": 66.696,
+        "rvef_percent": 41.523,
+        "myo_edv_ml": 108.362,
+        "myo_esv_ml": 119.952
+      }
+    },
+    "patient053": {
+      "patient_id": "patient053",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        7
+      ],
+      "es_shape": [
+        216,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 154.172,
+        "lvesv_ml": 115.928,
+        "lvsv_ml": 38.244,
+        "lvef_percent": 24.806,
+        "rvedv_ml": 103.573,
+        "rvesv_ml": 63.03,
+        "rvsv_ml": 40.543,
+        "rvef_percent": 39.145,
+        "myo_edv_ml": 115.181,
+        "myo_esv_ml": 122.377
+      }
+    },
+    "patient054": {
+      "patient_id": "patient054",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 199.054,
+        "lvesv_ml": 147.649,
+        "lvsv_ml": 51.405,
+        "lvef_percent": 25.825,
+        "rvedv_ml": 74.937,
+        "rvesv_ml": 28.446,
+        "rvsv_ml": 46.491,
+        "rvef_percent": 62.04,
+        "myo_edv_ml": 122.112,
+        "myo_esv_ml": 133.261
+      }
+    },
+    "patient055": {
+      "patient_id": "patient055",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 151.064,
+        "lvesv_ml": 108.539,
+        "lvsv_ml": 42.525,
+        "lvef_percent": 28.151,
+        "rvedv_ml": 152.959,
+        "rvesv_ml": 78.617,
+        "rvsv_ml": 74.342,
+        "rvef_percent": 48.603,
+        "myo_edv_ml": 124.425,
+        "myo_esv_ml": 139.805
+      }
+    },
+    "patient056": {
+      "patient_id": "patient056",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 180.472,
+        "lvesv_ml": 113.48,
+        "lvsv_ml": 66.992,
+        "lvef_percent": 37.121,
+        "rvedv_ml": 141.742,
+        "rvesv_ml": 79.385,
+        "rvsv_ml": 62.357,
+        "rvef_percent": 43.993,
+        "myo_edv_ml": 114.246,
+        "myo_esv_ml": 135.592
+      }
+    },
+    "patient057": {
+      "patient_id": "patient057",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        428,
+        512,
+        8
+      ],
+      "es_shape": [
+        428,
+        512,
+        8
+      ],
+      "ed_zooms_mm": [
+        0.7031,
+        0.7031,
+        10.0
+      ],
+      "es_zooms_mm": [
+        0.7031,
+        0.7031,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.004944,
+      "es_voxel_volume_ml": 0.004944,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 117.659,
+        "lvesv_ml": 88.965,
+        "lvsv_ml": 28.694,
+        "lvef_percent": 24.388,
+        "rvedv_ml": 130.883,
+        "rvesv_ml": 68.275,
+        "rvsv_ml": 62.609,
+        "rvef_percent": 47.836,
+        "myo_edv_ml": 126.429,
+        "myo_esv_ml": 146.812
+      }
+    },
+    "patient058": {
+      "patient_id": "patient058",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 165.441,
+        "lvesv_ml": 123.497,
+        "lvsv_ml": 41.944,
+        "lvef_percent": 25.353,
+        "rvedv_ml": 109.734,
+        "rvesv_ml": 32.392,
+        "rvsv_ml": 77.342,
+        "rvef_percent": 70.481,
+        "myo_edv_ml": 115.587,
+        "myo_esv_ml": 134.235
+      }
+    },
+    "patient059": {
+      "patient_id": "patient059",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 142.695,
+        "lvesv_ml": 83.198,
+        "lvsv_ml": 59.497,
+        "lvef_percent": 41.695,
+        "rvedv_ml": 137.2,
+        "rvesv_ml": 46.693,
+        "rvsv_ml": 90.507,
+        "rvef_percent": 65.967,
+        "myo_edv_ml": 126.807,
+        "myo_esv_ml": 141.424
+      }
+    },
+    "patient060": {
+      "patient_id": "patient060",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 201.978,
+        "lvesv_ml": 129.565,
+        "lvsv_ml": 72.412,
+        "lvef_percent": 35.852,
+        "rvedv_ml": 96.948,
+        "rvesv_ml": 39.575,
+        "rvsv_ml": 57.373,
+        "rvef_percent": 59.179,
+        "myo_edv_ml": 106.787,
+        "myo_esv_ml": 101.733
+      }
+    },
+    "patient061": {
+      "patient_id": "patient061",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 137.405,
+        "lvesv_ml": 51.459,
+        "lvsv_ml": 85.946,
+        "lvef_percent": 62.549,
+        "rvedv_ml": 174.284,
+        "rvesv_ml": 63.833,
+        "rvsv_ml": 110.451,
+        "rvef_percent": 63.374,
+        "myo_edv_ml": 108.171,
+        "myo_esv_ml": 112.993
+      }
+    },
+    "patient062": {
+      "patient_id": "patient062",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 161.387,
+        "lvesv_ml": 69.721,
+        "lvsv_ml": 91.666,
+        "lvef_percent": 56.799,
+        "rvedv_ml": 181.387,
+        "rvesv_ml": 97.198,
+        "rvsv_ml": 84.189,
+        "rvef_percent": 46.414,
+        "myo_edv_ml": 132.582,
+        "myo_esv_ml": 155.891
+      }
+    },
+    "patient063": {
+      "patient_id": "patient063",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 16,
+      "ed_shape": [
+        256,
+        176,
+        8
+      ],
+      "es_shape": [
+        256,
+        176,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 94.245,
+        "lvesv_ml": 25.515,
+        "lvsv_ml": 68.731,
+        "lvef_percent": 72.927,
+        "rvedv_ml": 112.32,
+        "rvesv_ml": 36.954,
+        "rvsv_ml": 75.366,
+        "rvef_percent": 67.099,
+        "myo_edv_ml": 69.385,
+        "myo_esv_ml": 73.198
+      }
+    },
+    "patient064": {
+      "patient_id": "patient064",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 135.007,
+        "lvesv_ml": 60.767,
+        "lvsv_ml": 74.241,
+        "lvef_percent": 54.99,
+        "rvedv_ml": 181.34,
+        "rvesv_ml": 99.642,
+        "rvsv_ml": 81.698,
+        "rvef_percent": 45.052,
+        "myo_edv_ml": 130.495,
+        "myo_esv_ml": 160.304
+      }
+    },
+    "patient065": {
+      "patient_id": "patient065",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        210,
+        224,
+        8
+      ],
+      "es_shape": [
+        210,
+        224,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.875,
+        1.875,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.035156,
+      "es_voxel_volume_ml": 0.035156,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 145.723,
+        "lvesv_ml": 49.5,
+        "lvsv_ml": 96.223,
+        "lvef_percent": 66.031,
+        "rvedv_ml": 177.891,
+        "rvesv_ml": 69.855,
+        "rvsv_ml": 108.035,
+        "rvef_percent": 60.731,
+        "myo_edv_ml": 88.699,
+        "myo_esv_ml": 86.203
+      }
+    },
+    "patient066": {
+      "patient_id": "patient066",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        240,
+        256,
+        9
+      ],
+      "es_shape": [
+        240,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 158.34,
+        "lvesv_ml": 56.375,
+        "lvsv_ml": 101.965,
+        "lvef_percent": 64.396,
+        "rvedv_ml": 170.901,
+        "rvesv_ml": 93.385,
+        "rvsv_ml": 77.516,
+        "rvef_percent": 45.357,
+        "myo_edv_ml": 118.545,
+        "myo_esv_ml": 130.452
+      }
+    },
+    "patient067": {
+      "patient_id": "patient067",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 143.91,
+        "lvesv_ml": 57.945,
+        "lvsv_ml": 85.965,
+        "lvef_percent": 59.735,
+        "rvedv_ml": 189.444,
+        "rvesv_ml": 96.096,
+        "rvsv_ml": 93.348,
+        "rvef_percent": 49.275,
+        "myo_edv_ml": 108.75,
+        "myo_esv_ml": 126.489
+      }
+    },
+    "patient068": {
+      "patient_id": "patient068",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        256,
+        208,
+        7
+      ],
+      "es_shape": [
+        256,
+        208,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 123.486,
+        "lvesv_ml": 49.292,
+        "lvsv_ml": 74.194,
+        "lvef_percent": 60.083,
+        "rvedv_ml": 124.927,
+        "rvesv_ml": 57.593,
+        "rvsv_ml": 67.334,
+        "rvef_percent": 53.899,
+        "myo_edv_ml": 58.398,
+        "myo_esv_ml": 68.701
+      }
+    },
+    "patient069": {
+      "patient_id": "patient069",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        7
+      ],
+      "es_shape": [
+        216,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 74.829,
+        "lvesv_ml": 33.325,
+        "lvsv_ml": 41.504,
+        "lvef_percent": 55.465,
+        "rvedv_ml": 79.272,
+        "rvesv_ml": 28.491,
+        "rvsv_ml": 50.781,
+        "rvef_percent": 64.059,
+        "myo_edv_ml": 56.787,
+        "myo_esv_ml": 72.339
+      }
+    },
+    "patient070": {
+      "patient_id": "patient070",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        208,
+        256,
+        6
+      ],
+      "es_shape": [
+        208,
+        256,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 89.526,
+        "lvesv_ml": 33.643,
+        "lvsv_ml": 55.884,
+        "lvef_percent": 62.422,
+        "rvedv_ml": 96.997,
+        "rvesv_ml": 36.865,
+        "rvsv_ml": 60.132,
+        "rvef_percent": 61.993,
+        "myo_edv_ml": 65.503,
+        "myo_esv_ml": 89.746
+      }
+    },
+    "patient071": {
+      "patient_id": "patient071",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        192,
+        256,
+        10
+      ],
+      "es_shape": [
+        192,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 161.353,
+        "lvesv_ml": 73.12,
+        "lvsv_ml": 88.232,
+        "lvef_percent": 54.683,
+        "rvedv_ml": 188.477,
+        "rvesv_ml": 75.537,
+        "rvsv_ml": 112.939,
+        "rvef_percent": 59.922,
+        "myo_edv_ml": 120.801,
+        "myo_esv_ml": 121.533
+      }
+    },
+    "patient072": {
+      "patient_id": "patient072",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 118.188,
+        "lvesv_ml": 53.198,
+        "lvsv_ml": 64.99,
+        "lvef_percent": 54.989,
+        "rvedv_ml": 139.185,
+        "rvesv_ml": 70.312,
+        "rvsv_ml": 68.872,
+        "rvef_percent": 49.483,
+        "myo_edv_ml": 98.706,
+        "myo_esv_ml": 115.942
+      }
+    },
+    "patient073": {
+      "patient_id": "patient073",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        208,
+        256,
+        7
+      ],
+      "es_shape": [
+        208,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.026917,
+      "es_voxel_volume_ml": 0.026917,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 123.681,
+        "lvesv_ml": 45.785,
+        "lvsv_ml": 77.896,
+        "lvef_percent": 62.981,
+        "rvedv_ml": 151.89,
+        "rvesv_ml": 80.965,
+        "rvsv_ml": 70.925,
+        "rvef_percent": 46.695,
+        "myo_edv_ml": 94.935,
+        "myo_esv_ml": 124.57
+      }
+    },
+    "patient074": {
+      "patient_id": "patient074",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        256,
+        256,
+        8
+      ],
+      "es_shape": [
+        256,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 149.658,
+        "lvesv_ml": 62.012,
+        "lvsv_ml": 87.646,
+        "lvef_percent": 58.564,
+        "rvedv_ml": 197.51,
+        "rvesv_ml": 66.284,
+        "rvsv_ml": 131.226,
+        "rvef_percent": 66.44,
+        "myo_edv_ml": 106.299,
+        "myo_esv_ml": 126.001
+      }
+    },
+    "patient075": {
+      "patient_id": "patient075",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 6,
+      "ed_shape": [
+        168,
+        224,
+        14
+      ],
+      "es_shape": [
+        168,
+        224,
+        14
+      ],
+      "ed_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.015944,
+      "es_voxel_volume_ml": 0.015944,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 112.452,
+        "lvesv_ml": 54.544,
+        "lvsv_ml": 57.908,
+        "lvef_percent": 51.496,
+        "rvedv_ml": 121.316,
+        "rvesv_ml": 70.822,
+        "rvsv_ml": 50.494,
+        "rvef_percent": 41.622,
+        "myo_edv_ml": 78.284,
+        "myo_esv_ml": 101.514
+      }
+    },
+    "patient076": {
+      "patient_id": "patient076",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        256,
+        256,
+        8
+      ],
+      "es_shape": [
+        256,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 150.244,
+        "lvesv_ml": 62.012,
+        "lvsv_ml": 88.232,
+        "lvef_percent": 58.726,
+        "rvedv_ml": 203.516,
+        "rvesv_ml": 65.942,
+        "rvsv_ml": 137.573,
+        "rvef_percent": 67.598,
+        "myo_edv_ml": 106.885,
+        "myo_esv_ml": 126.758
+      }
+    },
+    "patient077": {
+      "patient_id": "patient077",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        214,
+        256,
+        8
+      ],
+      "es_shape": [
+        214,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 134.947,
+        "lvesv_ml": 44.277,
+        "lvsv_ml": 90.67,
+        "lvef_percent": 67.189,
+        "rvedv_ml": 161.347,
+        "rvesv_ml": 76.115,
+        "rvsv_ml": 85.232,
+        "rvef_percent": 52.825,
+        "myo_edv_ml": 92.549,
+        "myo_esv_ml": 98.303
+      }
+    },
+    "patient078": {
+      "patient_id": "patient078",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 169.537,
+        "lvesv_ml": 62.749,
+        "lvsv_ml": 106.788,
+        "lvef_percent": 62.988,
+        "rvedv_ml": 175.78,
+        "rvesv_ml": 77.647,
+        "rvsv_ml": 98.133,
+        "rvef_percent": 55.827,
+        "myo_edv_ml": 137.181,
+        "myo_esv_ml": 166.229
+      }
+    },
+    "patient079": {
+      "patient_id": "patient079",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 119.461,
+        "lvesv_ml": 50.581,
+        "lvsv_ml": 68.88,
+        "lvef_percent": 57.659,
+        "rvedv_ml": 123.106,
+        "rvesv_ml": 59.46,
+        "rvsv_ml": 63.647,
+        "rvef_percent": 51.701,
+        "myo_edv_ml": 106.358,
+        "myo_esv_ml": 133.947
+      }
+    },
+    "patient080": {
+      "patient_id": "patient080",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        6
+      ],
+      "es_shape": [
+        216,
+        256,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.030899,
+      "es_voxel_volume_ml": 0.030899,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 98.444,
+        "lvesv_ml": 37.233,
+        "lvsv_ml": 61.211,
+        "lvef_percent": 62.178,
+        "rvedv_ml": 113.276,
+        "rvesv_ml": 52.652,
+        "rvsv_ml": 60.624,
+        "rvef_percent": 53.519,
+        "myo_edv_ml": 71.716,
+        "myo_esv_ml": 87.506
+      }
+    },
+    "patient081": {
+      "patient_id": "patient081",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        154,
+        224,
+        17
+      ],
+      "es_shape": [
+        154,
+        224,
+        17
+      ],
+      "ed_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.013642,
+      "es_voxel_volume_ml": 0.013642,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 156.802,
+        "lvesv_ml": 69.847,
+        "lvsv_ml": 86.954,
+        "lvef_percent": 55.455,
+        "rvedv_ml": 182.572,
+        "rvesv_ml": 129.586,
+        "rvsv_ml": 52.986,
+        "rvef_percent": 29.022,
+        "myo_edv_ml": 81.975,
+        "myo_esv_ml": 83.339
+      }
+    },
+    "patient082": {
+      "patient_id": "patient082",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        224,
+        154,
+        16
+      ],
+      "es_shape": [
+        224,
+        154,
+        16
+      ],
+      "ed_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.015944,
+      "es_voxel_volume_ml": 0.015944,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 144.1,
+        "lvesv_ml": 64.875,
+        "lvsv_ml": 79.225,
+        "lvef_percent": 54.979,
+        "rvedv_ml": 211.686,
+        "rvesv_ml": 116.374,
+        "rvsv_ml": 95.312,
+        "rvef_percent": 45.025,
+        "myo_edv_ml": 105.197,
+        "myo_esv_ml": 124.011
+      }
+    },
+    "patient083": {
+      "patient_id": "patient083",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        208,
+        256,
+        6
+      ],
+      "es_shape": [
+        208,
+        256,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 49.268,
+        "lvesv_ml": 22.29,
+        "lvsv_ml": 26.978,
+        "lvef_percent": 54.757,
+        "rvedv_ml": 177.808,
+        "rvesv_ml": 165.137,
+        "rvsv_ml": 12.671,
+        "rvef_percent": 7.126,
+        "myo_edv_ml": 63.159,
+        "myo_esv_ml": 65.21
+      }
+    },
+    "patient084": {
+      "patient_id": "patient084",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        208,
+        256,
+        12
+      ],
+      "es_shape": [
+        208,
+        256,
+        12
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.009346,
+      "es_voxel_volume_ml": 0.009346,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 56.637,
+        "lvesv_ml": 22.057,
+        "lvsv_ml": 34.58,
+        "lvef_percent": 61.056,
+        "rvedv_ml": 135.985,
+        "rvesv_ml": 80.937,
+        "rvsv_ml": 55.048,
+        "rvef_percent": 40.481,
+        "myo_edv_ml": 32.646,
+        "myo_esv_ml": 40.534
+      }
+    },
+    "patient085": {
+      "patient_id": "patient085",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        184,
+        288,
+        15
+      ],
+      "es_shape": [
+        184,
+        288,
+        15
+      ],
+      "ed_zooms_mm": [
+        1.2153,
+        1.2153,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.2153,
+        1.2153,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.007385,
+      "es_voxel_volume_ml": 0.007385,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 85.055,
+        "lvesv_ml": 34.146,
+        "lvsv_ml": 50.909,
+        "lvef_percent": 59.854,
+        "rvedv_ml": 194.014,
+        "rvesv_ml": 141.968,
+        "rvsv_ml": 52.046,
+        "rvef_percent": 26.826,
+        "myo_edv_ml": 55.266,
+        "myo_esv_ml": 69.267
+      }
+    },
+    "patient086": {
+      "patient_id": "patient086",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        192,
+        256,
+        7
+      ],
+      "es_shape": [
+        192,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 82.129,
+        "lvesv_ml": 31.86,
+        "lvsv_ml": 50.269,
+        "lvef_percent": 61.207,
+        "rvedv_ml": 267.969,
+        "rvesv_ml": 248.218,
+        "rvsv_ml": 19.751,
+        "rvef_percent": 7.371,
+        "myo_edv_ml": 61.06,
+        "myo_esv_ml": 78.32
+      }
+    },
+    "patient087": {
+      "patient_id": "patient087",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        184,
+        8
+      ],
+      "es_shape": [
+        256,
+        184,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 171.939,
+        "lvesv_ml": 92.163,
+        "lvsv_ml": 79.776,
+        "lvef_percent": 46.398,
+        "rvedv_ml": 251.924,
+        "rvesv_ml": 187.293,
+        "rvsv_ml": 64.631,
+        "rvef_percent": 25.655,
+        "myo_edv_ml": 109.773,
+        "myo_esv_ml": 149.107
+      }
+    },
+    "patient088": {
+      "patient_id": "patient088",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        224,
+        154,
+        16
+      ],
+      "es_shape": [
+        224,
+        154,
+        16
+      ],
+      "ed_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.013642,
+      "es_voxel_volume_ml": 0.013642,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 147.157,
+        "lvesv_ml": 75.932,
+        "lvsv_ml": 71.225,
+        "lvef_percent": 48.401,
+        "rvedv_ml": 168.384,
+        "rvesv_ml": 93.325,
+        "rvsv_ml": 75.059,
+        "rvef_percent": 44.576,
+        "myo_edv_ml": 97.773,
+        "myo_esv_ml": 99.628
+      }
+    },
+    "patient089": {
+      "patient_id": "patient089",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        264,
+        288,
+        6
+      ],
+      "es_shape": [
+        264,
+        288,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.4583,
+        1.4583,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4583,
+        1.4583,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.021267,
+      "es_voxel_volume_ml": 0.021267,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 77.03,
+        "lvesv_ml": 28.626,
+        "lvsv_ml": 48.404,
+        "lvef_percent": 62.838,
+        "rvedv_ml": 109.654,
+        "rvesv_ml": 98.552,
+        "rvsv_ml": 11.102,
+        "rvef_percent": 10.124,
+        "myo_edv_ml": 55.21,
+        "myo_esv_ml": 75.222
+      }
+    },
+    "patient090": {
+      "patient_id": "patient090",
+      "group": "RV",
+      "ed_frame": 4,
+      "es_frame": 11,
+      "ed_shape": [
+        154,
+        224,
+        7
+      ],
+      "es_shape": [
+        154,
+        224,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.7857,
+        1.7857,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7857,
+        1.7857,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.031888,
+      "es_voxel_volume_ml": 0.031888,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 77.551,
+        "lvesv_ml": 42.761,
+        "lvsv_ml": 34.789,
+        "lvef_percent": 44.86,
+        "rvedv_ml": 217.76,
+        "rvesv_ml": 130.261,
+        "rvsv_ml": 87.5,
+        "rvef_percent": 40.182,
+        "myo_edv_ml": 60.012,
+        "myo_esv_ml": 63.488
+      }
+    },
+    "patient091": {
+      "patient_id": "patient091",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        180,
+        224,
+        8
+      ],
+      "es_shape": [
+        180,
+        224,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 126.172,
+        "lvesv_ml": 57.275,
+        "lvsv_ml": 68.896,
+        "lvef_percent": 54.605,
+        "rvedv_ml": 191.309,
+        "rvesv_ml": 114.16,
+        "rvsv_ml": 77.148,
+        "rvef_percent": 40.327,
+        "myo_edv_ml": 56.445,
+        "myo_esv_ml": 59.18
+      }
+    },
+    "patient092": {
+      "patient_id": "patient092",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 6,
+      "ed_shape": [
+        174,
+        208,
+        15
+      ],
+      "es_shape": [
+        174,
+        208,
+        15
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 116.344,
+        "lvesv_ml": 45.247,
+        "lvsv_ml": 71.098,
+        "lvef_percent": 61.11,
+        "rvedv_ml": 215.572,
+        "rvesv_ml": 125.702,
+        "rvsv_ml": 89.87,
+        "rvef_percent": 41.689,
+        "myo_edv_ml": 76.534,
+        "myo_esv_ml": 95.944
+      }
+    },
+    "patient093": {
+      "patient_id": "patient093",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        180,
+        224,
+        10
+      ],
+      "es_shape": [
+        180,
+        224,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        7.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        7.0
+      ],
+      "ed_voxel_volume_ml": 0.01709,
+      "es_voxel_volume_ml": 0.01709,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 94.592,
+        "lvesv_ml": 39.204,
+        "lvsv_ml": 55.388,
+        "lvef_percent": 58.555,
+        "rvedv_ml": 253.699,
+        "rvesv_ml": 100.522,
+        "rvsv_ml": 153.176,
+        "rvef_percent": 60.377,
+        "myo_edv_ml": 53.167,
+        "myo_esv_ml": 58.242
+      }
+    },
+    "patient094": {
+      "patient_id": "patient094",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        208,
+        174,
+        10
+      ],
+      "es_shape": [
+        208,
+        174,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 51.093,
+        "lvesv_ml": 29.334,
+        "lvsv_ml": 21.76,
+        "lvef_percent": 42.588,
+        "rvedv_ml": 92.178,
+        "rvesv_ml": 57.393,
+        "rvsv_ml": 34.784,
+        "rvef_percent": 37.736,
+        "myo_edv_ml": 35.053,
+        "myo_esv_ml": 36.95
+      }
+    },
+    "patient095": {
+      "patient_id": "patient095",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        180,
+        224,
+        14
+      ],
+      "es_shape": [
+        180,
+        224,
+        14
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.012207,
+      "es_voxel_volume_ml": 0.012207,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 123.584,
+        "lvesv_ml": 55.164,
+        "lvsv_ml": 68.42,
+        "lvef_percent": 55.363,
+        "rvedv_ml": 211.792,
+        "rvesv_ml": 135.522,
+        "rvsv_ml": 76.27,
+        "rvef_percent": 36.012,
+        "myo_edv_ml": 61.609,
+        "myo_esv_ml": 80.298
+      }
+    },
+    "patient096": {
+      "patient_id": "patient096",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        174,
+        208,
+        18
+      ],
+      "es_shape": [
+        174,
+        208,
+        18
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 152.261,
+        "lvesv_ml": 74.906,
+        "lvsv_ml": 77.355,
+        "lvef_percent": 50.804,
+        "rvedv_ml": 284.093,
+        "rvesv_ml": 217.682,
+        "rvsv_ml": 66.412,
+        "rvef_percent": 23.377,
+        "myo_edv_ml": 116.967,
+        "myo_esv_ml": 115.056
+      }
+    },
+    "patient097": {
+      "patient_id": "patient097",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 124.381,
+        "lvesv_ml": 49.664,
+        "lvsv_ml": 74.717,
+        "lvef_percent": 60.071,
+        "rvedv_ml": 208.837,
+        "rvesv_ml": 129.096,
+        "rvsv_ml": 79.74,
+        "rvef_percent": 38.183,
+        "myo_edv_ml": 93.512,
+        "myo_esv_ml": 110.345
+      }
+    },
+    "patient098": {
+      "patient_id": "patient098",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        7
+      ],
+      "es_shape": [
+        216,
+        256,
+        7
+      ],
+      "ed_zooms_mm": [
+        1.25,
+        1.25,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.25,
+        1.25,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.015625,
+      "es_voxel_volume_ml": 0.015625,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 93.844,
+        "lvesv_ml": 41.188,
+        "lvsv_ml": 52.656,
+        "lvef_percent": 56.11,
+        "rvedv_ml": 164.656,
+        "rvesv_ml": 161.5,
+        "rvsv_ml": 3.156,
+        "rvef_percent": 1.917,
+        "myo_edv_ml": 93.625,
+        "myo_esv_ml": 102.172
+      }
+    },
+    "patient099": {
+      "patient_id": "patient099",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        154,
+        224,
+        16
+      ],
+      "es_shape": [
+        154,
+        224,
+        16
+      ],
+      "ed_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.7857,
+        1.7857,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.015944,
+      "es_voxel_volume_ml": 0.015944,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 140.401,
+        "lvesv_ml": 74.059,
+        "lvsv_ml": 66.342,
+        "lvef_percent": 47.252,
+        "rvedv_ml": 200.366,
+        "rvesv_ml": 136.638,
+        "rvsv_ml": 63.727,
+        "rvef_percent": 31.806,
+        "myo_edv_ml": 92.586,
+        "myo_esv_ml": 92.235
+      }
+    },
+    "patient100": {
+      "patient_id": "patient100",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        216,
+        304,
+        8
+      ],
+      "es_shape": [
+        216,
+        304,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3158,
+        1.3158,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3158,
+        1.3158,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.017313,
+      "es_voxel_volume_ml": 0.017313,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 71.693,
+        "lvesv_ml": 30.194,
+        "lvsv_ml": 41.499,
+        "lvef_percent": 57.884,
+        "rvedv_ml": 185.509,
+        "rvesv_ml": 112.639,
+        "rvsv_ml": 72.871,
+        "rvef_percent": 39.281,
+        "myo_edv_ml": 68.698,
+        "myo_esv_ml": 81.943
+      }
+    },
+    "patient101": {
+      "patient_id": "patient101",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 14,
+      "ed_shape": [
+        232,
+        256,
+        10
+      ],
+      "es_shape": [
+        232,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.026916,
+      "es_voxel_volume_ml": 0.026916,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 222.598,
+        "lvesv_ml": 156.007,
+        "lvsv_ml": 66.591,
+        "lvef_percent": 29.915,
+        "rvedv_ml": 129.791,
+        "rvesv_ml": 70.063,
+        "rvsv_ml": 59.727,
+        "rvef_percent": 46.018,
+        "myo_edv_ml": 127.583,
+        "myo_esv_ml": 128.795
+      }
+    },
+    "patient102": {
+      "patient_id": "patient102",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 79.443,
+        "lvesv_ml": 23.145,
+        "lvsv_ml": 56.299,
+        "lvef_percent": 70.867,
+        "rvedv_ml": 100.098,
+        "rvesv_ml": 49.805,
+        "rvsv_ml": 50.293,
+        "rvef_percent": 50.244,
+        "myo_edv_ml": 73.12,
+        "myo_esv_ml": 84.424
+      }
+    },
+    "patient103": {
+      "patient_id": "patient103",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 178.174,
+        "lvesv_ml": 131.763,
+        "lvsv_ml": 46.411,
+        "lvef_percent": 26.048,
+        "rvedv_ml": 88.892,
+        "rvesv_ml": 34.131,
+        "rvsv_ml": 54.761,
+        "rvef_percent": 61.604,
+        "myo_edv_ml": 173.755,
+        "myo_esv_ml": 174.365
+      }
+    },
+    "patient104": {
+      "patient_id": "patient104",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        208,
+        256,
+        9
+      ],
+      "es_shape": [
+        208,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 141.667,
+        "lvesv_ml": 22.038,
+        "lvsv_ml": 119.629,
+        "lvef_percent": 84.444,
+        "rvedv_ml": 135.349,
+        "rvesv_ml": 46.599,
+        "rvsv_ml": 88.75,
+        "rvef_percent": 65.571,
+        "myo_edv_ml": 160.116,
+        "myo_esv_ml": 170.584
+      }
+    },
+    "patient105": {
+      "patient_id": "patient105",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        232,
+        256,
+        10
+      ],
+      "es_shape": [
+        232,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 126.078,
+        "lvesv_ml": 25.89,
+        "lvsv_ml": 100.188,
+        "lvef_percent": 79.465,
+        "rvedv_ml": 115.457,
+        "rvesv_ml": 45.963,
+        "rvsv_ml": 69.495,
+        "rvef_percent": 60.191,
+        "myo_edv_ml": 135.817,
+        "myo_esv_ml": 159.283
+      }
+    },
+    "patient106": {
+      "patient_id": "patient106",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 284.277,
+        "lvesv_ml": 262.769,
+        "lvsv_ml": 21.509,
+        "lvef_percent": 7.566,
+        "rvedv_ml": 307.349,
+        "rvesv_ml": 271.631,
+        "rvsv_ml": 35.718,
+        "rvef_percent": 11.621,
+        "myo_edv_ml": 124.707,
+        "myo_esv_ml": 125.049
+      }
+    },
+    "patient107": {
+      "patient_id": "patient107",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 129.929,
+        "lvesv_ml": 50.487,
+        "lvsv_ml": 79.441,
+        "lvef_percent": 61.142,
+        "rvedv_ml": 134.676,
+        "rvesv_ml": 80.675,
+        "rvsv_ml": 54.001,
+        "rvef_percent": 40.097,
+        "myo_edv_ml": 68.768,
+        "myo_esv_ml": 70.301
+      }
+    },
+    "patient108": {
+      "patient_id": "patient108",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        240,
+        256,
+        10
+      ],
+      "es_shape": [
+        240,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 168.311,
+        "lvesv_ml": 27.051,
+        "lvsv_ml": 141.26,
+        "lvef_percent": 83.928,
+        "rvedv_ml": 190.991,
+        "rvesv_ml": 65.503,
+        "rvsv_ml": 125.488,
+        "rvef_percent": 65.704,
+        "myo_edv_ml": 174.365,
+        "myo_esv_ml": 155.762
+      }
+    },
+    "patient109": {
+      "patient_id": "patient109",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        224,
+        180,
+        8
+      ],
+      "es_shape": [
+        224,
+        180,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 158.813,
+        "lvesv_ml": 75.635,
+        "lvsv_ml": 83.179,
+        "lvef_percent": 52.375,
+        "rvedv_ml": 219.58,
+        "rvesv_ml": 145.483,
+        "rvsv_ml": 74.097,
+        "rvef_percent": 33.745,
+        "myo_edv_ml": 96.68,
+        "myo_esv_ml": 98.242
+      }
+    },
+    "patient110": {
+      "patient_id": "patient110",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 125.513,
+        "lvesv_ml": 41.748,
+        "lvsv_ml": 83.765,
+        "lvef_percent": 66.738,
+        "rvedv_ml": 172.412,
+        "rvesv_ml": 94.458,
+        "rvsv_ml": 77.954,
+        "rvef_percent": 45.214,
+        "myo_edv_ml": 113.867,
+        "myo_esv_ml": 128.101
+      }
+    },
+    "patient111": {
+      "patient_id": "patient111",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        214,
+        256,
+        6
+      ],
+      "es_shape": [
+        214,
+        256,
+        6
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 92.074,
+        "lvesv_ml": 27.448,
+        "lvsv_ml": 64.626,
+        "lvef_percent": 70.189,
+        "rvedv_ml": 78.963,
+        "rvesv_ml": 30.988,
+        "rvsv_ml": 47.975,
+        "rvef_percent": 60.756,
+        "myo_edv_ml": 118.633,
+        "myo_esv_ml": 145.567
+      }
+    },
+    "patient112": {
+      "patient_id": "patient112",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        248,
+        256,
+        10
+      ],
+      "es_shape": [
+        248,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 222.361,
+        "lvesv_ml": 121.872,
+        "lvsv_ml": 100.489,
+        "lvef_percent": 45.192,
+        "rvedv_ml": 188.211,
+        "rvesv_ml": 65.796,
+        "rvsv_ml": 122.414,
+        "rvef_percent": 65.041,
+        "myo_edv_ml": 147.667,
+        "myo_esv_ml": 148.097
+      }
+    },
+    "patient113": {
+      "patient_id": "patient113",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        208,
+        174,
+        10
+      ],
+      "es_shape": [
+        208,
+        174,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.028314,
+      "es_voxel_volume_ml": 0.028314,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 308.797,
+        "lvesv_ml": 258.086,
+        "lvsv_ml": 50.711,
+        "lvef_percent": 16.422,
+        "rvedv_ml": 178.494,
+        "rvesv_ml": 105.528,
+        "rvsv_ml": 72.966,
+        "rvef_percent": 40.879,
+        "myo_edv_ml": 161.364,
+        "myo_esv_ml": 175.351
+      }
+    },
+    "patient114": {
+      "patient_id": "patient114",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        11
+      ],
+      "es_shape": [
+        216,
+        256,
+        11
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 207.744,
+        "lvesv_ml": 62.974,
+        "lvsv_ml": 144.77,
+        "lvef_percent": 69.687,
+        "rvedv_ml": 122.265,
+        "rvesv_ml": 67.759,
+        "rvsv_ml": 54.506,
+        "rvef_percent": 44.58,
+        "myo_edv_ml": 343.542,
+        "myo_esv_ml": 367.542
+      }
+    },
+    "patient115": {
+      "patient_id": "patient115",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 185.407,
+        "lvesv_ml": 117.667,
+        "lvsv_ml": 67.74,
+        "lvef_percent": 36.536,
+        "rvedv_ml": 151.051,
+        "rvesv_ml": 90.077,
+        "rvsv_ml": 60.974,
+        "rvef_percent": 40.366,
+        "myo_edv_ml": 129.106,
+        "myo_esv_ml": 144.247
+      }
+    },
+    "patient116": {
+      "patient_id": "patient116",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 145.557,
+        "lvesv_ml": 53.003,
+        "lvsv_ml": 92.554,
+        "lvef_percent": 63.586,
+        "rvedv_ml": 130.737,
+        "rvesv_ml": 37.695,
+        "rvsv_ml": 93.042,
+        "rvef_percent": 71.167,
+        "myo_edv_ml": 134.741,
+        "myo_esv_ml": 152.734
+      }
+    },
+    "patient117": {
+      "patient_id": "patient117",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 387.749,
+        "lvesv_ml": 280.662,
+        "lvsv_ml": 107.087,
+        "lvef_percent": 27.618,
+        "rvedv_ml": 231.763,
+        "rvesv_ml": 95.199,
+        "rvsv_ml": 136.564,
+        "rvef_percent": 58.924,
+        "myo_edv_ml": 179.799,
+        "myo_esv_ml": 208.454
+      }
+    },
+    "patient118": {
+      "patient_id": "patient118",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        256,
+        216,
+        9
+      ],
+      "es_shape": [
+        256,
+        216,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 149.411,
+        "lvesv_ml": 110.323,
+        "lvsv_ml": 39.088,
+        "lvef_percent": 26.161,
+        "rvedv_ml": 154.479,
+        "rvesv_ml": 74.827,
+        "rvsv_ml": 79.652,
+        "rvef_percent": 51.562,
+        "myo_edv_ml": 133.195,
+        "myo_esv_ml": 141.105
+      }
+    },
+    "patient119": {
+      "patient_id": "patient119",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        174,
+        208,
+        17
+      ],
+      "es_shape": [
+        174,
+        208,
+        17
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 137.339,
+        "lvesv_ml": 51.787,
+        "lvsv_ml": 85.552,
+        "lvef_percent": 62.293,
+        "rvedv_ml": 233.212,
+        "rvesv_ml": 117.958,
+        "rvsv_ml": 115.254,
+        "rvef_percent": 49.42,
+        "myo_edv_ml": 81.517,
+        "myo_esv_ml": 79.776
+      }
+    },
+    "patient120": {
+      "patient_id": "patient120",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        214,
+        256,
+        9
+      ],
+      "es_shape": [
+        214,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 140.247,
+        "lvesv_ml": 91.145,
+        "lvsv_ml": 49.102,
+        "lvef_percent": 35.011,
+        "rvedv_ml": 59.761,
+        "rvesv_ml": 31.957,
+        "rvsv_ml": 27.804,
+        "rvef_percent": 46.525,
+        "myo_edv_ml": 102.931,
+        "myo_esv_ml": 117.308
+      }
+    },
+    "patient121": {
+      "patient_id": "patient121",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        240,
+        166,
+        8
+      ],
+      "es_shape": [
+        240,
+        166,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.6667,
+        1.6667,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6667,
+        1.6667,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.027778,
+      "es_voxel_volume_ml": 0.027778,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 167.14,
+        "lvesv_ml": 57.334,
+        "lvsv_ml": 109.806,
+        "lvef_percent": 65.697,
+        "rvedv_ml": 239.501,
+        "rvesv_ml": 139.362,
+        "rvsv_ml": 100.139,
+        "rvef_percent": 41.812,
+        "myo_edv_ml": 107.528,
+        "myo_esv_ml": 116.862
+      }
+    },
+    "patient122": {
+      "patient_id": "patient122",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 6,
+      "ed_shape": [
+        180,
+        224,
+        9
+      ],
+      "es_shape": [
+        180,
+        224,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.6964,
+        1.6964,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6964,
+        1.6964,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.028779,
+      "es_voxel_volume_ml": 0.028779,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 223.294,
+        "lvesv_ml": 156.585,
+        "lvsv_ml": 66.709,
+        "lvef_percent": 29.875,
+        "rvedv_ml": 123.979,
+        "rvesv_ml": 66.421,
+        "rvsv_ml": 57.557,
+        "rvef_percent": 46.425,
+        "myo_edv_ml": 158.657,
+        "myo_esv_ml": 164.586
+      }
+    },
+    "patient123": {
+      "patient_id": "patient123",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 106.996,
+        "lvesv_ml": 29.591,
+        "lvsv_ml": 77.405,
+        "lvef_percent": 72.343,
+        "rvedv_ml": 125.549,
+        "rvesv_ml": 66.851,
+        "rvsv_ml": 58.698,
+        "rvef_percent": 46.753,
+        "myo_edv_ml": 98.161,
+        "myo_esv_ml": 126.606
+      }
+    },
+    "patient124": {
+      "patient_id": "patient124",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        168,
+        208,
+        21
+      ],
+      "es_shape": [
+        168,
+        208,
+        21
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 121.78,
+        "lvesv_ml": 50.81,
+        "lvsv_ml": 70.97,
+        "lvef_percent": 58.277,
+        "rvedv_ml": 222.481,
+        "rvesv_ml": 167.48,
+        "rvsv_ml": 55.001,
+        "rvef_percent": 24.722,
+        "myo_edv_ml": 95.915,
+        "myo_esv_ml": 108.034
+      }
+    },
+    "patient125": {
+      "patient_id": "patient125",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        208,
+        162,
+        17
+      ],
+      "es_shape": [
+        208,
+        162,
+        17
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 113.966,
+        "lvesv_ml": 42.259,
+        "lvsv_ml": 71.706,
+        "lvef_percent": 62.919,
+        "rvedv_ml": 124.428,
+        "rvesv_ml": 67.403,
+        "rvsv_ml": 57.025,
+        "rvef_percent": 45.83,
+        "myo_edv_ml": 65.902,
+        "myo_esv_ml": 67.728
+      }
+    },
+    "patient126": {
+      "patient_id": "patient126",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        208,
+        174,
+        16
+      ],
+      "es_shape": [
+        208,
+        174,
+        16
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 73.915,
+        "lvesv_ml": 33.128,
+        "lvsv_ml": 40.787,
+        "lvef_percent": 55.181,
+        "rvedv_ml": 169.335,
+        "rvesv_ml": 98.704,
+        "rvsv_ml": 70.63,
+        "rvef_percent": 41.711,
+        "myo_edv_ml": 42.458,
+        "myo_esv_ml": 43.25
+      }
+    },
+    "patient127": {
+      "patient_id": "patient127",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 7,
+      "ed_shape": [
+        162,
+        208,
+        19
+      ],
+      "es_shape": [
+        162,
+        208,
+        19
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 141.063,
+        "lvesv_ml": 64.585,
+        "lvsv_ml": 76.477,
+        "lvef_percent": 54.215,
+        "rvedv_ml": 197.097,
+        "rvesv_ml": 130.643,
+        "rvsv_ml": 66.454,
+        "rvef_percent": 33.716,
+        "myo_edv_ml": 86.218,
+        "myo_esv_ml": 74.722
+      }
+    },
+    "patient128": {
+      "patient_id": "patient128",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 171.798,
+        "lvesv_ml": 66.344,
+        "lvsv_ml": 105.454,
+        "lvef_percent": 61.383,
+        "rvedv_ml": 160.671,
+        "rvesv_ml": 88.135,
+        "rvsv_ml": 72.535,
+        "rvef_percent": 45.145,
+        "myo_edv_ml": 99.351,
+        "myo_esv_ml": 111.976
+      }
+    },
+    "patient129": {
+      "patient_id": "patient129",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        154,
+        224,
+        17
+      ],
+      "es_shape": [
+        154,
+        224,
+        17
+      ],
+      "ed_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6518,
+        1.6518,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.013642,
+      "es_voxel_volume_ml": 0.013642,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 183.295,
+        "lvesv_ml": 79.792,
+        "lvsv_ml": 103.502,
+        "lvef_percent": 56.468,
+        "rvedv_ml": 244.097,
+        "rvesv_ml": 149.162,
+        "rvsv_ml": 94.935,
+        "rvef_percent": 38.892,
+        "myo_edv_ml": 93.23,
+        "myo_esv_ml": 105.126
+      }
+    },
+    "patient130": {
+      "patient_id": "patient130",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 195.276,
+        "lvesv_ml": 77.684,
+        "lvsv_ml": 117.592,
+        "lvef_percent": 60.218,
+        "rvedv_ml": 223.221,
+        "rvesv_ml": 105.648,
+        "rvsv_ml": 117.573,
+        "rvef_percent": 52.671,
+        "myo_edv_ml": 133.798,
+        "myo_esv_ml": 148.509
+      }
+    },
+    "patient131": {
+      "patient_id": "patient131",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        256,
+        214,
+        10
+      ],
+      "es_shape": [
+        256,
+        214,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 241.517,
+        "lvesv_ml": 210.252,
+        "lvsv_ml": 31.265,
+        "lvef_percent": 12.945,
+        "rvedv_ml": 228.722,
+        "rvesv_ml": 158.678,
+        "rvsv_ml": 70.044,
+        "rvef_percent": 30.624,
+        "myo_edv_ml": 117.842,
+        "myo_esv_ml": 120.373
+      }
+    },
+    "patient132": {
+      "patient_id": "patient132",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 15,
+      "ed_shape": [
+        256,
+        232,
+        10
+      ],
+      "es_shape": [
+        256,
+        232,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 271.764,
+        "lvesv_ml": 235.932,
+        "lvsv_ml": 35.833,
+        "lvef_percent": 13.185,
+        "rvedv_ml": 181.687,
+        "rvesv_ml": 155.724,
+        "rvsv_ml": 25.963,
+        "rvef_percent": 14.29,
+        "myo_edv_ml": 146.789,
+        "myo_esv_ml": 149.724
+      }
+    },
+    "patient133": {
+      "patient_id": "patient133",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        224,
+        256,
+        10
+      ],
+      "es_shape": [
+        224,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.5625,
+        1.5625,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.024414,
+      "es_voxel_volume_ml": 0.024414,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 373.071,
+        "lvesv_ml": 317.48,
+        "lvsv_ml": 55.591,
+        "lvef_percent": 14.901,
+        "rvedv_ml": 194.263,
+        "rvesv_ml": 138.599,
+        "rvsv_ml": 55.664,
+        "rvef_percent": 28.654,
+        "myo_edv_ml": 191.895,
+        "myo_esv_ml": 201.367
+      }
+    },
+    "patient134": {
+      "patient_id": "patient134",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 15,
+      "ed_shape": [
+        216,
+        256,
+        11
+      ],
+      "es_shape": [
+        216,
+        256,
+        11
+      ],
+      "ed_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4453,
+        1.4453,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.020889,
+      "es_voxel_volume_ml": 0.020889,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 111.11,
+        "lvesv_ml": 41.987,
+        "lvsv_ml": 69.123,
+        "lvef_percent": 62.211,
+        "rvedv_ml": 138.266,
+        "rvesv_ml": 75.598,
+        "rvsv_ml": 62.668,
+        "rvef_percent": 45.324,
+        "myo_edv_ml": 118.024,
+        "myo_esv_ml": 132.354
+      }
+    },
+    "patient135": {
+      "patient_id": "patient135",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        10
+      ],
+      "es_shape": [
+        216,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.9531,
+        1.9531,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.9531,
+        1.9531,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.038147,
+      "es_voxel_volume_ml": 0.038147,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 285.033,
+        "lvesv_ml": 228.041,
+        "lvsv_ml": 56.991,
+        "lvef_percent": 19.995,
+        "rvedv_ml": 207.9,
+        "rvesv_ml": 103.607,
+        "rvsv_ml": 104.293,
+        "rvef_percent": 50.165,
+        "myo_edv_ml": 196.723,
+        "myo_esv_ml": 205.153
+      }
+    },
+    "patient136": {
+      "patient_id": "patient136",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.6406,
+        1.6406,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.026916,
+      "es_voxel_volume_ml": 0.026916,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 278.127,
+        "lvesv_ml": 194.309,
+        "lvsv_ml": 83.817,
+        "lvef_percent": 30.136,
+        "rvedv_ml": 143.33,
+        "rvesv_ml": 84.921,
+        "rvsv_ml": 58.408,
+        "rvef_percent": 40.751,
+        "myo_edv_ml": 153.585,
+        "myo_esv_ml": 149.924
+      }
+    },
+    "patient137": {
+      "patient_id": "patient137",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 202.921,
+        "lvesv_ml": 121.76,
+        "lvsv_ml": 81.161,
+        "lvef_percent": 39.996,
+        "rvedv_ml": 149.911,
+        "rvesv_ml": 82.862,
+        "rvsv_ml": 67.049,
+        "rvef_percent": 44.726,
+        "myo_edv_ml": 127.274,
+        "myo_esv_ml": 159.78
+      }
+    },
+    "patient138": {
+      "patient_id": "patient138",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        216,
+        256,
+        9
+      ],
+      "es_shape": [
+        216,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 133.91,
+        "lvesv_ml": 41.496,
+        "lvsv_ml": 92.414,
+        "lvef_percent": 69.012,
+        "rvedv_ml": 125.274,
+        "rvesv_ml": 69.759,
+        "rvsv_ml": 55.515,
+        "rvef_percent": 44.315,
+        "myo_edv_ml": 178.64,
+        "myo_esv_ml": 232.23
+      }
+    },
+    "patient139": {
+      "patient_id": "patient139",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 8,
+      "ed_shape": [
+        174,
+        208,
+        16
+      ],
+      "es_shape": [
+        174,
+        208,
+        16
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 143.2,
+        "lvesv_ml": 52.311,
+        "lvsv_ml": 90.889,
+        "lvef_percent": 63.47,
+        "rvedv_ml": 141.091,
+        "rvesv_ml": 75.062,
+        "rvsv_ml": 66.029,
+        "rvef_percent": 46.799,
+        "myo_edv_ml": 84.236,
+        "myo_esv_ml": 87.619
+      }
+    },
+    "patient140": {
+      "patient_id": "patient140",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        174,
+        208,
+        20
+      ],
+      "es_shape": [
+        174,
+        208,
+        20
+      ],
+      "ed_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.6827,
+        1.6827,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.014157,
+      "es_voxel_volume_ml": 0.014157,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 145.48,
+        "lvesv_ml": 64.302,
+        "lvsv_ml": 81.178,
+        "lvef_percent": 55.8,
+        "rvedv_ml": 398.738,
+        "rvesv_ml": 242.06,
+        "rvsv_ml": 156.678,
+        "rvef_percent": 39.293,
+        "myo_edv_ml": 79.337,
+        "myo_esv_ml": 81.956
+      }
+    },
+    "patient141": {
+      "patient_id": "patient141",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 11,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 121.461,
+        "lvesv_ml": 39.422,
+        "lvsv_ml": 82.04,
+        "lvef_percent": 67.544,
+        "rvedv_ml": 340.009,
+        "rvesv_ml": 161.444,
+        "rvsv_ml": 178.565,
+        "rvef_percent": 52.518,
+        "myo_edv_ml": 93.217,
+        "myo_esv_ml": 92.545
+      }
+    },
+    "patient142": {
+      "patient_id": "patient142",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 108.059,
+        "lvesv_ml": 19.926,
+        "lvsv_ml": 88.133,
+        "lvef_percent": 81.56,
+        "rvedv_ml": 147.985,
+        "rvesv_ml": 55.198,
+        "rvsv_ml": 92.788,
+        "rvef_percent": 62.7,
+        "myo_edv_ml": 119.629,
+        "myo_esv_ml": 143.35
+      }
+    },
+    "patient143": {
+      "patient_id": "patient143",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        256,
+        216,
+        10
+      ],
+      "es_shape": [
+        256,
+        216,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 255.521,
+        "lvesv_ml": 191.239,
+        "lvsv_ml": 64.282,
+        "lvef_percent": 25.157,
+        "rvedv_ml": 152.976,
+        "rvesv_ml": 62.787,
+        "rvsv_ml": 90.189,
+        "rvef_percent": 58.956,
+        "myo_edv_ml": 152.621,
+        "myo_esv_ml": 170.92
+      }
+    },
+    "patient144": {
+      "patient_id": "patient144",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        214,
+        256,
+        8
+      ],
+      "es_shape": [
+        214,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 110.564,
+        "lvesv_ml": 32.432,
+        "lvsv_ml": 78.133,
+        "lvef_percent": 70.667,
+        "rvedv_ml": 96.88,
+        "rvesv_ml": 50.032,
+        "rvsv_ml": 46.848,
+        "rvef_percent": 48.357,
+        "myo_edv_ml": 78.311,
+        "myo_esv_ml": 84.896
+      }
+    },
+    "patient145": {
+      "patient_id": "patient145",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 13,
+      "ed_shape": [
+        232,
+        256,
+        10
+      ],
+      "es_shape": [
+        232,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.7578,
+        1.7578,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.030899,
+      "es_voxel_volume_ml": 0.030899,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 214.284,
+        "lvesv_ml": 172.478,
+        "lvsv_ml": 41.806,
+        "lvef_percent": 19.51,
+        "rvedv_ml": 99.433,
+        "rvesv_ml": 58.677,
+        "rvsv_ml": 40.756,
+        "rvef_percent": 40.988,
+        "myo_edv_ml": 214.655,
+        "myo_esv_ml": 236.346
+      }
+    },
+    "patient146": {
+      "patient_id": "patient146",
+      "group": "HCM",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        232,
+        256,
+        9
+      ],
+      "es_shape": [
+        232,
+        256,
+        9
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 146.393,
+        "lvesv_ml": 28.049,
+        "lvsv_ml": 118.344,
+        "lvef_percent": 80.84,
+        "rvedv_ml": 147.913,
+        "rvesv_ml": 52.903,
+        "rvsv_ml": 95.01,
+        "rvef_percent": 64.234,
+        "myo_edv_ml": 143.639,
+        "myo_esv_ml": 171.115
+      }
+    },
+    "patient147": {
+      "patient_id": "patient147",
+      "group": "RV",
+      "ed_frame": 1,
+      "es_frame": 9,
+      "ed_shape": [
+        232,
+        288,
+        15
+      ],
+      "es_shape": [
+        232,
+        288,
+        15
+      ],
+      "ed_zooms_mm": [
+        1.7361,
+        1.7361,
+        5.0
+      ],
+      "es_zooms_mm": [
+        1.7361,
+        1.7361,
+        5.0
+      ],
+      "ed_voxel_volume_ml": 0.01507,
+      "es_voxel_volume_ml": 0.01507,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 122.085,
+        "lvesv_ml": 33.878,
+        "lvsv_ml": 88.207,
+        "lvef_percent": 72.25,
+        "rvedv_ml": 309.32,
+        "rvesv_ml": 162.956,
+        "rvsv_ml": 146.364,
+        "rvef_percent": 47.318,
+        "myo_edv_ml": 103.91,
+        "myo_esv_ml": 134.322
+      }
+    },
+    "patient148": {
+      "patient_id": "patient148",
+      "group": "MINF",
+      "ed_frame": 1,
+      "es_frame": 10,
+      "ed_shape": [
+        192,
+        256,
+        8
+      ],
+      "es_shape": [
+        192,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4844,
+        1.4844,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.022034,
+      "es_voxel_volume_ml": 0.022034,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 144.63,
+        "lvesv_ml": 101.51,
+        "lvsv_ml": 43.12,
+        "lvef_percent": 29.814,
+        "rvedv_ml": 113.1,
+        "rvesv_ml": 76.391,
+        "rvsv_ml": 36.708,
+        "rvef_percent": 32.457,
+        "myo_edv_ml": 98.183,
+        "myo_esv_ml": 111.579
+      }
+    },
+    "patient149": {
+      "patient_id": "patient149",
+      "group": "DCM",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        214,
+        256,
+        10
+      ],
+      "es_shape": [
+        214,
+        256,
+        10
+      ],
+      "ed_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.4062,
+        1.4062,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.019775,
+      "es_voxel_volume_ml": 0.019775,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 211.854,
+        "lvesv_ml": 123.853,
+        "lvsv_ml": 88.0,
+        "lvef_percent": 41.538,
+        "rvedv_ml": 191.287,
+        "rvesv_ml": 86.003,
+        "rvsv_ml": 105.284,
+        "rvef_percent": 55.04,
+        "myo_edv_ml": 127.136,
+        "myo_esv_ml": 132.218
+      }
+    },
+    "patient150": {
+      "patient_id": "patient150",
+      "group": "NOR",
+      "ed_frame": 1,
+      "es_frame": 12,
+      "ed_shape": [
+        216,
+        256,
+        8
+      ],
+      "es_shape": [
+        216,
+        256,
+        8
+      ],
+      "ed_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "es_zooms_mm": [
+        1.3672,
+        1.3672,
+        10.0
+      ],
+      "ed_voxel_volume_ml": 0.018692,
+      "es_voxel_volume_ml": 0.018692,
+      "ed_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "es_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "biomarkers": {
+        "lvedv_ml": 117.835,
+        "lvesv_ml": 29.776,
+        "lvsv_ml": 88.058,
+        "lvef_percent": 74.73,
+        "rvedv_ml": 115.461,
+        "rvesv_ml": 53.441,
+        "rvsv_ml": 62.02,
+        "rvef_percent": 53.715,
+        "myo_edv_ml": 80.413,
+        "myo_esv_ml": 98.246
+      }
+    }
+  }
+}

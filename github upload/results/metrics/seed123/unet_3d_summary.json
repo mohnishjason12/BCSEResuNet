@@ -1,0 +1,19 @@
+{
+  "model_name": "unet_3d",
+  "sample_size": 50,
+  "mean_dice_lv": 0.8571,
+  "mean_dice_rv": 0.7961,
+  "mean_dice_myo": 0.7352,
+  "mean_dice_foreground": 0.7961,
+  "mean_iou_foreground": 0.6774,
+  "mean_sensitivity": 0.8367,
+  "mean_specificity": 0.9975,
+  "mean_hd95_lv": 8.44,
+  "mean_hd95_rv": 9.74,
+  "mean_hd95_myo": 7.52,
+  "mean_hd95": 8.57,
+  "edv_mae_ml": 16.33,
+  "esv_mae_ml": 19.52,
+  "ef_mae_percent": 9.13,
+  "ef_mean_bias_percent": -6.85
+}

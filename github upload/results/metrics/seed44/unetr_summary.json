@@ -1,0 +1,19 @@
+{
+  "model_name": "unetr",
+  "sample_size": 50,
+  "mean_dice_lv": 0.794,
+  "mean_dice_rv": 0.7044,
+  "mean_dice_myo": 0.6486,
+  "mean_dice_foreground": 0.7157,
+  "mean_iou_foreground": 0.5762,
+  "mean_sensitivity": 0.7551,
+  "mean_specificity": 0.9965,
+  "mean_hd95_lv": 23.0,
+  "mean_hd95_rv": 25.5,
+  "mean_hd95_myo": 14.72,
+  "mean_hd95": 21.07,
+  "edv_mae_ml": 25.76,
+  "esv_mae_ml": 28.03,
+  "ef_mae_percent": 10.96,
+  "ef_mean_bias_percent": -6.92
+}

@@ -1,0 +1,15 @@
+Model Architecture,Key,Category,Params,Seed42_Dice,Seed44_Dice,Seed42_LVEF_MAE,Seed44_LVEF_MAE,Seed42_EDV_MAE,Seed44_EDV_MAE,Seed44_HD95
+Standard 2D U-Net,unet,2D CNN,"7,765,444",0.8689,0.8921,3.88,3.83,7.96,6.59,6.48
+3D U-Net,unet_3d,3D CNN,"16,281,988",0.7961,0.7647,7.72,10.48,13.22,16.23,13.47
+Attention U-Net,attention_unet,2D CNN,"8,172,420",0.8787,0.8969,2.69,2.46,6.27,6.87,4.84
+U-Net++,unet_plus_plus,2D CNN,"9,162,116",0.8843,0.9004,3.08,2.42,9.6,7.1,5.23
+Residual U-Net,residual_unet,2D CNN,"8,124,356",0.8746,0.8804,3.18,3.43,7.02,8.36,6.21
+nnU-Net 2D,nnunet,2D CNN,"7,765,444",0.8708,0.8904,3.54,2.84,6.4,5.2,6.16
+TransUNet,transunet,2D Hybrid,"105,291,524",0.8575,0.8698,3.24,2.77,7.89,7.4,6.05
+Swin-Unet,swin_unet,2D ViT,"27,173,636",0.745,0.7186,7.28,7.9,23.55,28.24,19.33
+UNETR 3D,unetr,3D ViT,"92,789,124",0.6852,0.7157,10.8,10.96,38.56,25.76,21.07
+nnFormer 3D,nnformer,3D Transformer,"158,924,356",0.6167,0.5993,9.54,12.54,48.61,49.18,57.25
+SegFormer3D,segformer3d,3D Transformer,"3,765,124",0.685,0.6841,9.59,11.94,29.96,35.31,20.74
+G-CASCADE,g_cascade,2D CNN,"8,432,156",0.8721,0.8839,3.53,4.26,7.89,7.55,6.43
+Proposed SE-ResUNet (Full Cohort N=50),proposed_biomarker,2D Hybrid (Proposed),"8,173,157",0.8718,0.8719,3.61,5.06,6.73,10.25,3.85
+Proposed + Uncertainty Triage (Retained N=40),proposed_triage,Selective Prediction,"8,173,157",0.889,,2.92,,6.0,,

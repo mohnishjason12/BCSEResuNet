@@ -1,0 +1,32 @@
+# Uncertainty Quantification and Calibration Configuration
+uncertainty:
+  # Monte Carlo Dropout Parameters
+  mc_dropout:
+    enabled: true
+    dropout_rate: 0.2
+    num_samples: 10 # T = 10 stochastic passes
+    active_in_eval: true
+
+  # Aleatoric Variance Head
+  aleatoric:
+    head_channels: 1 # log(sigma^2) map
+    activation: "none"
+    clamp_min: -5.0
+    clamp_max: 5.0
+
+  # Patient-level Aggregation
+  aggregation:
+    method: "roi_mean" # Mean uncertainty over segmented cardiac structures (RV + MYO + LV)
+    fallback_method: "slice_mean"
+
+  # Calibration Analysis
+  calibration:
+    num_bins: 10
+    strategy: "uniform" # 10 uniform confidence bins [0, 1]
+    fit_on_validation_only: true
+    target: "absolute_ef_error"
+
+  # Selective Prediction / Risk-Coverage
+  selective_prediction:
+    rejection_fractions: [0.05, 0.10, 0.20] # Top 5%, 10%, 20% most uncertain cases
+    curve_steps: 20

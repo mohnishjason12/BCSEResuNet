@@ -1,0 +1,60 @@
+# Global Training Hyperparameters
+training:
+  min_epochs: 60
+  max_epochs: 100
+  patience: 15
+  optimizer: "AdamW"
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: "CosineAnnealingLR"
+  scheduler_eta_min: 1.0e-6
+  checkpoint_metric: "val_mean_dice"
+  checkpoint_mode: "max"
+  random_seed: 42
+
+  # Batching & Memory
+  batch_size_2d: 8
+  batch_size_3d: 2
+  gradient_accumulation_steps: 1
+  mixed_precision: true
+
+  # Loss Configuration
+  losses:
+    baseline:
+      dice_weight: 1.0
+      ce_weight: 1.0
+    proposed:
+      lambda_bio: 0.1
+      lambda_phase: 0.05
+      phase_tolerance_ml: 5.0
+      log_var_clamp: [-5.0, 5.0]
+
+# Batch Scheduling for Resumable Kaggle Sessions
+scheduling_batches:
+  batch_0:
+    name: "Preflight and Environment Audit"
+    tasks: ["preflight", "dataset_audit", "model_smoke_tests", "checkpoint_validation"]
+  batch_1:
+    name: "Classic 2D Baselines"
+    models: ["unet", "attention_unet", "residual_unet"]
+  batch_2:
+    name: "Modern 2D Baselines"
+    models: ["unet_plus_plus", "transunet", "swin_unet", "g_cascade"]
+  batch_3:
+    name: "Volumetric 3D Baselines"
+    models: ["unet_3d", "unetr", "nnformer", "segformer3d"]
+  batch_4:
+    name: "nnU-Net Baseline"
+    models: ["nnunet"]
+  batch_5:
+    name: "Proposed Biomarker-Calibrated Model"
+    models: ["proposed_biomarker"]
+  batch_6:
+    name: "Training Completion Audit"
+    tasks: ["verify_checkpoints", "select_best_models"]
+  batch_7:
+    name: "Held-out Test Evaluation"
+    tasks: ["evaluate_patients_101_150"]
+  batch_8:
+    name: "Downstream Analyses & Reporting"
+    tasks: ["ablations", "robustness", "statistical_tests", "tables", "figures", "reports"]

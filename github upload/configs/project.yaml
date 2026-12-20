@@ -1,0 +1,34 @@
+# Master Project Configuration
+project_name: "cardiac_mri_urop_fresh_seed42"
+experiment_id: "fresh_seed42"
+random_seed: 42
+title: "Biomarker-Calibrated Segmentation Through Phase-Consistent Uncertainty Learning for Cardiac MRI"
+authority_reference: "Team_04 Biomarker-Calibrated Segmentation Through Phase-Consistent Uncertainty 2.pdf"
+
+# Directory Structure (Supports Kaggle and Local Development)
+paths:
+  kaggle_root: "/kaggle/working/cardiac_mri_urop_fresh_seed42"
+  kaggle_input_patterns:
+    - "/kaggle/input/acdc-dataset/database"
+    - "/kaggle/input/acdc-cardiac-mri/database"
+    - "/kaggle/input/acdc-dataset"
+    - "/kaggle/input/cardiac-acdc"
+    - "/kaggle/input/acdc"
+  local_root_fallback: "auto" # Auto-resolved from repo root
+  experiments_dir: "experiments/fresh_seed42"
+  checkpoints_dir: "experiments/fresh_seed42/checkpoints"
+  logs_dir: "experiments/fresh_seed42/logs"
+  metrics_dir: "experiments/fresh_seed42/metrics"
+  predictions_dir: "experiments/fresh_seed42/predictions"
+  tables_dir: "experiments/fresh_seed42/tables"
+  figures_dir: "experiments/fresh_seed42/figures"
+  reports_dir: "experiments/fresh_seed42/reports"
+
+# Hardware and Resource Controls
+hardware:
+  device: "cuda" # Enforced for training; preflight asserts CUDA on Kaggle
+  mixed_precision: true
+  session_deadline_minutes: 510 # 8.5 hours (leaves 30m safety margin for 9h limit)
+  safety_margin_minutes: 30
+  num_workers: 4
+  pin_memory: true

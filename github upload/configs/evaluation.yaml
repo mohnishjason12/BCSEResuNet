@@ -1,0 +1,52 @@
+# Evaluation and Statistical Testing Configuration
+evaluation:
+  test_patient_range: [101, 150] # 50 held-out test patients
+  eval_batch_size: 1 # Patient by patient full-stack 3D evaluation
+
+  metrics:
+    segmentation:
+      - "dice_lv"
+      - "dice_rv"
+      - "dice_myo"
+      - "dice_mean"
+      - "hd95_lv"
+      - "hd95_rv"
+      - "hd95_myo"
+      - "assd_mean"
+    biomarkers:
+      - "edv_mae_ml"
+      - "esv_mae_ml"
+      - "ef_mae_percent"
+      - "ef_mean_bias_percent"
+    uncertainty:
+      - "pearson_r"
+      - "spearman_rho"
+      - "ece_10bin"
+      - "selective_ef_mae_5pct"
+      - "selective_ef_mae_10pct"
+      - "selective_ef_mae_20pct"
+
+  statistical_testing:
+    family_size: 12 # 12 baseline comparisons against proposed model
+    alpha: 0.05
+    bonferroni_corrected_alpha: 0.004167 # 0.05 / 12
+    tests:
+      - "paired_student_t"
+      - "wilcoxon_signed_rank"
+
+  tables:
+    table_a: "experiments/fresh_seed42/tables/table_a_main_segmentation.csv"
+    table_b: "experiments/fresh_seed42/tables/table_b_biomarker_results.csv"
+    table_c: "experiments/fresh_seed42/tables/table_c_ablation_study.csv"
+    statistical_summary: "experiments/fresh_seed42/tables/table_statistical_comparisons.csv"
+    selective_prediction: "experiments/fresh_seed42/tables/table_selective_prediction.csv"
+
+  figures:
+    figure_1_architecture: "experiments/fresh_seed42/figures/fig1_architecture.png"
+    figure_2_segmentation: "experiments/fresh_seed42/figures/fig2_segmentation_comparison.png"
+    figure_3_uncertainty: "experiments/fresh_seed42/figures/fig3_uncertainty_map.png"
+    figure_4_scatter: "experiments/fresh_seed42/figures/fig4_uncertainty_vs_ef_error.png"
+    figure_5_bland_altman: "experiments/fresh_seed42/figures/fig5_bland_altman.png"
+    figure_6_calibration: "experiments/fresh_seed42/figures/fig6_calibration_curve.png"
+    figure_7_ablation: "experiments/fresh_seed42/figures/fig7_ablation_robustness.png"
+    risk_coverage: "experiments/fresh_seed42/figures/fig_risk_coverage_curve.png"

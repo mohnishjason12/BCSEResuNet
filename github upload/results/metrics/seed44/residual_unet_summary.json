@@ -1,0 +1,19 @@
+{
+  "model_name": "residual_unet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9208,
+  "mean_dice_rv": 0.8636,
+  "mean_dice_myo": 0.8568,
+  "mean_dice_foreground": 0.8804,
+  "mean_iou_foreground": 0.7945,
+  "mean_sensitivity": 0.901,
+  "mean_specificity": 0.9985,
+  "mean_hd95_lv": 6.27,
+  "mean_hd95_rv": 7.83,
+  "mean_hd95_myo": 4.53,
+  "mean_hd95": 6.21,
+  "edv_mae_ml": 8.36,
+  "esv_mae_ml": 9.05,
+  "ef_mae_percent": 3.43,
+  "ef_mean_bias_percent": -2.1
+}

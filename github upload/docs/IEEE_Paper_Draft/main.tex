@@ -1,0 +1,647 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage[T1]{fontenc}
+\usepackage{generic}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm,algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage{bm}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{textcomp}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+
+\markboth{IEEE JOURNAL OF BIOMEDICAL AND HEALTH INFORMATICS, VOL.~XX, NO.~XX, NOVEMBER~2026}%
+{Raut \MakeLowercase{\textit{et al.}}: BC-ResUNet: A Biomarker-Aware and Uncertainty-Guided Framework for Cardiac Cine-MRI}
+
+\begin{document}
+
+\title{BC-ResUNet: A Biomarker-Aware and Uncertainty-Guided Framework for Cardiac Cine-MRI Segmentation}
+
+\author{Dhiraj~Kumar~Raut, D.~Mohnish~Jason, V.~Swathi~Abhigna, K.~Kusala~Krishna, and Pandu~Sowkuntla%
+\thanks{Manuscript received November 2026. This research was conducted under the Undergraduate Research Opportunities Programme (UROP, CSE 475) in the Department of Computer Science and Engineering at SRM University-AP, Andhra Pradesh, India.}%
+\thanks{Dhiraj Kumar Raut, D. Mohnish Jason, V. Swathi Abhigna, and K. Kusala Krishna are with the Department of Computer Science and Engineering, SRM University-AP, Andhra Pradesh 522240, India (e-mail: dhiraj\_kumarraut@srmap.edu.in; mohnishjason\_dasi@srmap.edu.in; swathiabhigna\_vemula@srmap.edu.in; kusalakrishna\_kareti@srmap.edu.in).}%
+\thanks{Dr. Pandu Sowkuntla is with the Department of Computer Science and Engineering, SRM University-AP, Andhra Pradesh 522240, India (e-mail: pandu.s@srmap.edu.in). (\textit{Corresponding author: Pandu Sowkuntla}.)}%
+}
+
+\maketitle
+
+% =========================================================================
+% Abstract (<= 190 words JBHI limit)
+% =========================================================================
+\begin{abstract}
+Quantitative cardiac cine magnetic resonance imaging relies on delineating the left ventricle, right ventricle, and myocardium at end-diastole and end-systole. Standard deep networks often yield anatomically inconsistent predictions in which systolic volume exceeds diastolic volume, alongside overconfident errors that pass without warning. We introduce BC-ResUNet, a biomarker-aware Squeeze-and-Excitation Residual U-Net that pairs channel attention with dual output heads for semantic logits and aleatoric log-variance uncertainty. Trained with heteroscedastic loss attenuation, differentiable soft-volume integration, and phase-consistency regularization, the model estimates test-time uncertainty through Monte Carlo Dropout predictive entropy. Across 12 baselines and three random seeds (42, 44, and 123) on 50 held-out ACDC test patients, BC-ResUNet records zero strict volume inversions across 150 patient-seed evaluations (0/150) and ranks first in boundary precision (3.79 $\pm$ 0.79 mm mean 95th-percentile Hausdorff distance), alongside 0.8774 $\pm$ 0.0096 Mean Dice and 3.69 $\pm$ 1.33\% ejection fraction mean absolute error. In retrospective Seed 42 triage at 80\% test-quantile coverage ($N=40$), retained cases achieve 0.8890 Dice and 2.92\% error (19.1\% below Seed 42's 3.61\% baseline) while isolating higher-error scans (6.34\%).
+\end{abstract}
+
+% =========================================================================
+% Exactly SIX Index Terms
+% =========================================================================
+\begin{IEEEkeywords}
+Cardiac magnetic resonance imaging, Clinical biomarkers, Deep learning segmentation, Physiological consistency, Selective prediction, Uncertainty quantification.
+\end{IEEEkeywords}
+
+% =========================================================================
+% Section I: INTRODUCTION
+% =========================================================================
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{C}{ardiovascular} diseases (CVDs) remain the leading cause of premature mortality worldwide, accounting for roughly 17.9 million deaths each year and placing sustained strain on clinical care \cite{who2021cvd}. Early diagnosis, risk stratification, and longitudinal monitoring depend on reliable measurement of ventricular geometry, myocardial wall motion, and pump function \cite{bernard2018deep, campello2021multi}. Among non-invasive modalities, cine magnetic resonance imaging (CMR) serves as the clinical reference standard because it delivers sharp soft-tissue contrast and full biventricular coverage without ionizing radiation or nephrotoxic contrast agents \cite{schulz2020standardized}.
+
+In routine reporting, ventricular function is quantified by tracing myocardial and endocardial contours at two key cardiac phases: End-Diastole (ED), when the ventricle reaches maximum filling, and End-Systole (ES), at peak contraction. Summing segmented short-axis slices yields Left Ventricular End-Diastolic Volume (LVEDV), Left Ventricular End-Systolic Volume (LVESV), Stroke Volume ($SV = \text{LVEDV} - \text{LVESV}$), and Left Ventricular Ejection Fraction (LVEF), the percentage of diastolic blood pool ejected per beat. Clinicians rely heavily on LVEF when selecting drug regimens, cardiac resynchronization therapy, or implantable defibrillators \cite{bai2018automated}. Manual contouring across multi-slice cine stacks, however, is time-consuming and suffers from substantial inter-observer disagreement ($5\%\text{--}12\%$), especially near apical and basal slices.
+
+Deep convolutional neural networks (CNNs), led by U-Net \cite{ronneberger2015u} and derivative architectures \cite{oktay2018attention, zhou2018unetplusplus, isensee2021nnumet}, have automated slice delineation with strong overlap scores. Vision Transformers (ViTs) and 3D volumetric networks \cite{cicek20163d, chen2024transunet, cao2022swin, hatamizadeh2022unetr} later expanded spatial context across larger receptive fields. Yet high pixel overlap does not prevent two practical failure modes that block safe deployment in Picture Archiving and Communication Systems (PACS):
+\begin{enumerate}
+    \item Non-Physiological Volume Inversions: Models that segment ED and ES frames as unrelated images lack temporal constraints. Because ventricular blood-pool contraction requires $V_{\text{ES}} < V_{\text{ED}}$, unguided segmentation errors can produce $V_{\text{ES}} \ge V_{\text{ED}}$, yielding impossible zero or negative ejection fractions.
+    \item Silent Overconfident Failures: Standard softmax cross-entropy training pushes predicted probabilities toward extremes even along motion-sheared borders or thin apical walls \cite{guo2017calibration}. On difficult pathologies, models therefore fail without flagging suspect scans for human inspection.
+\end{enumerate}
+
+To counter both failure modes, we present BC-ResUNet, a biomarker-aware and uncertainty-guided Squeeze-and-Excitation Residual U-Net designed for cine-CMR. It pairs residual feature extraction with Squeeze-and-Excitation (SE) channel attention, learns spatial log-variance during training alongside Monte Carlo Dropout predictive entropy at test time, and regularizes end-diastolic/end-systolic volumes through a differentiable hinge term. Specifically, our work makes five contributions:
+\begin{itemize}
+    \item Anisotropic SE-ResUNet Backbone: A 4-stage SE-ResUNet ($32 \to 64 \to 128 \to 256 \to 512$ channels, $8.17\text{M}$ parameters) incorporating SE attention ($r=16$) and spatial dropout ($p=0.2$) handles anisotropic short-axis contrast variations.
+    \item Dual-Head Aleatoric-Epistemic Uncertainty Estimation: Parallel heads output 4-class logits and an aleatoric log-variance map ($s = \log \sigma^2$) for heteroscedastic attenuation during training, followed by $T=10$ Monte Carlo Dropout passes at inference for patient-level triage.
+    \item Differentiable Phase-Consistency Regularization: Soft-volume integration coupled with a hinge penalty ($\mathcal{L}_{\text{phase}}$, margin $\gamma = 5.0\text{ mL}$) discourages $V_{\text{ES}} \ge V_{\text{ED}}$, empirically producing $0/150$ strict inversions across all three seeds ($50$ test patients $\times 3$ seeds).
+    \item Multi-Seed 13-Architecture Evaluation: Trained for 74 epochs across Seeds 42, 44, and 123 on 50 held-out ACDC test scans, BC-ResUNet ranks first in boundary localization sharpness ($3.79 \pm 0.79\text{ mm}$ HD95).
+    \item Retrospective Selective Triage Analysis (Seed 42): Retaining the 80\% most confident test scans ($\tau \le 0.1094$, $N=40$) moves Seed 42 Mean Dice from $0.8718$ to $0.8890$ and trims LVEF MAE from $3.61\%$ to $2.92\%$ ($-19.1\%$), isolating high-error scans ($6.34\%$ MAE) for manual review.
+\end{itemize}
+
+Next, Section~\ref{sec:related_work} surveys relevant cardiac segmentation, transformer, and uncertainty literature. Section~\ref{sec:methodology} details the BC-ResUNet design and composite loss, Section~\ref{sec:experiments} reports the benchmark, clinical biomarker, uncertainty, and cohort-stratification analyses, and Section~\ref{sec:conclusion} summarizes findings and open directions.
+
+% =========================================================================
+% Section II: RELATED WORK
+% =========================================================================
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{CNN-Based Medical Image Segmentation}
+Convolutional neural networks have set the benchmark for medical image segmentation following the introduction of U-Net \cite{ronneberger2015u}. Its symmetric encoder-decoder topology and skip connections effectively recover localized spatial boundaries. Residual U-Net (ResUNet) \cite{he2016residual} incorporated shortcut connections within convolutional units, mitigating gradient degradation in deeper layers. Attention U-Net \cite{oktay2018attention} introduced spatial attention gates on skip paths to suppress background noise while highlighting target organs. UNet++ \cite{zhou2018unetplusplus} developed nested skip pathways with deep supervision to reduce the semantic gap between encoder and decoder features, while nnU-Net \cite{isensee2021nnumet} demonstrated that heuristic standardization of preprocessing, patch sampling, and loss formulations could yield competitive performance across varied imaging domains. Recent works, including DGSA-Net \cite{raut2026dgsa} and G-CASCADE \cite{rahman2024gcascade}, further explored structural attention and gated cascade connections.
+
+\subsection{Transformer and Foundation Models for Segmentation}
+To address the localized receptive field of standard convolutions, Vision Transformers (ViTs) \cite{chen2024transunet, shamshad2023transformers} have been adopted in medical imaging. TransUNet \cite{chen2024transunet} combined a convolutional feature extraction stem with self-attention transformer layers in the bottleneck to capture long-range contextual dependencies. Swin-Unet \cite{cao2022swin} introduced shifted-window hierarchical self-attention to reduce computational complexity. For 3D volumetric data, Çiçek et al. \cite{cicek20163d} and Milletari et al. \cite{milletari2016vnet} extended convolutions to three dimensions, while UNETR \cite{hatamizadeh2022unetr}, nnFormer \cite{zhou2023nnformer}, and SegFormer3D \cite{perera2024segformer3d} adapted transformer encoders directly to 3D voxel patches. Additionally, foundation models such as SAM \cite{kirillov2023sam} and MedSAM \cite{ma2024medsam} demonstrated zero-shot promptable generalization across imaging modalities.
+
+However, clinical short-axis cine-CMR exhibits substantial through-plane spatial anisotropy \cite{campello2021multi}, with fine in-plane resolution ($1.3\text{--}1.8\text{ mm}$) but thick slices ($5\text{--}10\text{ mm}$), yielding an aspect ratio exceeding $5:1$. Furthermore, independent breath-holds across 2D slice acquisitions introduce non-rigid inter-slice motion shear. Consequently, isotropic 3D convolutions blur anatomical interfaces, while heavy 3D transformer parameters suffer from acute overfitting on moderate clinical cohorts.
+
+\subsection{Uncertainty Modeling and Clinical Safety}
+Reliable uncertainty quantification is critical for clinical decision support systems \cite{teng2024literature}. Uncertainty is broadly categorized into epistemic uncertainty (model parameter variance) and aleatoric uncertainty (inherent sensory noise and anatomical ambiguity) \cite{kendall2017uncertainties}. While Monte Carlo Dropout \cite{gal2016dropout} and Deep Ensembles \cite{lakshminarayanan2017simple} estimate epistemic variance via stochastic or multi-model sampling, heteroscedastic aleatoric loss attenuation \cite{kendall2017uncertainties} enables networks to downweight ambiguous boundary losses during training. Coupling aleatoric regularization during optimization with compact $T=10$ Monte Carlo Dropout entropy aggregation at inference captures both boundary noise and model uncertainty for clinical triage.
+
+Beyond spatial uncertainty, clinical adoption requires models to respect physical anatomy \cite{litjens2017survey, mahmood2023recent}. Post-hoc explainability methods such as Grad-CAM \cite{selvaraju2017gradcam}, SHAP \cite{lundberg2017shap}, and LRP \cite{bach2015lrp} provide visual heatmaps but do not regularize segmentation boundaries \cite{dagnaw2025explainable}. In safety-critical classification, Geifman and El-Yaniv \cite{geifman2017selective} formalized selective prediction, where models abstain from autonomous predictions when estimated uncertainty exceeds a threshold $\tau$, referring uncertain cases to clinicians. Extending selective prediction to dense volumetric cardiac segmentation provides a dependable framework for clinical PACS integration.
+
+% =========================================================================
+% Section III: PROPOSED SE-RESUNET ARCHITECTURE
+% =========================================================================
+\section{Proposed BC-ResUNet Architecture}
+\label{sec:methodology}
+
+% --- FIGURE 1: Redesigned Scientific Architecture Diagram ---
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{architecture.pdf}
+\caption{Architecture of the proposed BC-ResUNet ($32 \to 64 \to 128 \to 256 \to 512$ channels). Top: 4-stage residual encoder built from Squeeze-and-Excitation residual modules (SERM) outputting skip features $F_1$--$F_4$. Bottom: decoder fusing skip paths into the dual-head predictor ($\mathcal{H}_{\text{seg}}$ for 4-class logits and $\mathcal{H}_{\text{unc}}$ for aleatoric log-variance $s = \log \sigma^2$), followed at inference by $T=10$ MC Dropout stochastic entropy scoring for selective triage and during training by soft-volume LVEF integration and composite loss optimization.}
+\label{fig:architecture}
+\end{figure*}
+
+Fig.~\ref{fig:architecture} illustrates the proposed BC-ResUNet framework. The system combines a 4-stage residual encoder ($32, 64, 128, 256, 512$ channels) with Squeeze-and-Excitation channel attention and spatial dropout ($p=0.2$), dual parallel prediction heads for segmentation and aleatoric log-variance estimation, differentiable soft volume integration, and physiological phase-consistency regularization. The forward inference and Monte Carlo uncertainty workflow is formalized in Algorithm~\ref{alg:inference}, and the multi-task optimization and selective triage pipeline is summarized in Algorithm~\ref{alg:training}.
+
+\subsection{Squeeze-and-Excitation Residual Module (SERM)}
+Given an input short-axis CMR slice $X \in \mathbb{R}^{1 \times H \times W}$, the network extracts hierarchical feature representations across four spatial scales. Each encoder stage comprises two $3 \times 3$ convolutions with batch normalization and rectified linear unit (ReLU) activations, encapsulated within an identity shortcut:
+\begin{equation}
+\mathbf{x}_{l} = \mathcal{F}(\mathbf{x}_{l-1}, \{\mathcal{W}_i\}) + \mathbf{x}_{l-1}
+\label{eq:residual}
+\end{equation}
+where $\mathbf{x}_{l-1}$ and $\mathbf{x}_{l}$ denote input and output feature tensors, and $\mathcal{F}$ represents the residual transformation.
+
+Due to through-plane slice anisotropy and low contrast between the myocardium and surrounding tissues, uniform channel weighting can propagate ambiguous features. To dynamically recalibrate channel-wise responses, each residual block is coupled with a Squeeze-and-Excitation (SE) module \cite{hu2018squeeze}. Spatial squeeze compresses the feature map $\mathbf{U} \in \mathbb{R}^{C \times H \times W}$ into a global channel descriptor $\mathbf{z} \in \mathbb{R}^{C \times 1 \times 1}$ via global average pooling:
+\begin{equation}
+z_c = \frac{1}{H \times W} \sum_{i=1}^{H} \sum_{j=1}^{W} u_c(i,j)
+\label{eq:squeeze}
+\end{equation}
+The channel descriptor passes through a two-layer bottleneck with reduction ratio $r=16$, followed by a sigmoid activation:
+\begin{equation}
+\mathbf{s} = \sigma\left(\mathcal{W}_2 \cdot \delta(\mathcal{W}_1 \cdot \mathbf{z})\right)
+\label{eq:excitation}
+\end{equation}
+where $\mathcal{W}_1 \in \mathbb{R}^{\frac{C}{r} \times C}$, $\mathcal{W}_2 \in \mathbb{R}^{C \times \frac{C}{r}}$, and $\delta$ denotes ReLU. The recalibrated feature tensor $\tilde{\mathbf{U}}$ is obtained through channel-wise multiplication:
+\begin{equation}
+\tilde{\mathbf{u}}_c = s_c \cdot \mathbf{u}_c, \quad c \in \{1, \dots, C\}
+\label{eq:channel_scale}
+\end{equation}
+
+\subsection{Multi-Task Dual-Head Prediction Module (DHPM)}
+The final decoder feature representation $F_{\text{dec}} \in \mathbb{R}^{32 \times H \times W}$ branches into two specialized, parallel prediction heads:
+\begin{enumerate}
+    \item Semantic Segmentation Head ($\mathcal{H}_{\text{seg}}$): A $1 \times 1$ convolutional layer mapping latent features to $C=4$ anatomical class logits $\hat{Y} \in \mathbb{R}^{4 \times H \times W}$ corresponding to background, right ventricular cavity (RV), myocardium (MYO), and left ventricular cavity (LV). Normalized posterior class probabilities are obtained via softmax:
+    \begin{equation}
+    P_c(x,y) = \frac{\exp(\hat{Y}_c(x,y))}{\sum_{k=1}^{C} \exp(\hat{Y}_k(x,y))}
+    \label{eq:softmax}
+    \end{equation}
+    \item Aleatoric Uncertainty Head ($\mathcal{H}_{\text{unc}}$): A lightweight convolutional sub-network (comprising $3 \times 3$ Conv $\to$ BatchNorm $\to$ ReLU $\to$ $1 \times 1$ Conv) that outputs a single-channel spatial log-variance map:
+    \begin{equation}
+    s(x,y) = \log \sigma^2(x,y) \in \mathbb{R}^{1 \times H \times W}
+    \label{eq:log_var}
+    \end{equation}
+    Predicting log-variance $s(x,y)$ rather than variance directly improves numerical stability during heteroscedastic training, avoiding division-by-zero singularities and keeping $\sigma^2(x,y) = \exp(s(x,y)) > 0$.
+\end{enumerate}
+
+\subsection{Differentiable Biomarkers and Soft-Volume Integration}
+The decoder reconstructs fine-grained spatial boundaries by fusing upsampled deep semantic maps with recalibrated skip features. In parallel, continuous differentiable soft volume operators transform predicted probabilities into physical chamber volumes (in milliliters):
+\begin{equation}
+\tilde{V}_c = \sum_{z=1}^{Z} \sum_{x,y} P_c(x,y,z) \cdot s_x \cdot s_y \cdot \Delta z \cdot 10^{-3} \quad (\text{mL})
+\label{eq:soft_vol}
+\end{equation}
+where $s_x, s_y$ denote native in-plane pixel spacing ($1.3\text{--}1.8\text{ mm}$), and $\Delta z$ represents through-plane slice thickness ($5.0\text{--}10.0\text{ mm}$). Continuous soft ejection fraction $\widetilde{\text{LVEF}}$ is evaluated analytically:
+\begin{equation}
+\widetilde{\text{LVEF}} = \frac{\tilde{V}_{\text{LV}}^{\text{ED}} - \tilde{V}_{\text{LV}}^{\text{ES}}}{\tilde{V}_{\text{LV}}^{\text{ED}} + \epsilon} \times 100\%
+\label{eq:soft_ef}
+\end{equation}
+
+% --- SIDE-BY-SIDE ALGORITHMS 1 & 2 ---
+\begin{figure*}[!t]
+\begin{minipage}[t]{0.485\textwidth}
+\begin{algorithm}[H]
+\caption{Dual-Head Inference and MC Predictive Entropy}
+\label{alg:inference}
+\begin{algorithmic}[1]
+\REQUIRE Short-axis CMR slice $X \in \mathbb{R}^{1 \times H \times W}$, passes $T=10$
+\ENSURE Predicted mask $\hat{M}$, entropy map $H$, scan score $U$
+\STATE Clip to $[0.5, 99.5]$ percentiles and normalize: $X \leftarrow \frac{X - \mu}{\sigma_X + \epsilon}$
+\STATE Bilinearly resize $X$ to $256 \times 256$ pixels
+\STATE Enable dropout ($p=0.2$) while keeping BatchNorm in eval mode
+\FOR{stochastic pass $t = 1$ to $T$}
+    \STATE Compute encoder levels $l \in \{1..4\}$ with SE~\eqref{eq:squeeze}--\eqref{eq:channel_scale}
+    \STATE Decode skip-fused latent map $F_{\text{dec}}$ and logits $\hat{Y}^{(t)} = \mathcal{H}_{\text{seg}}(F_{\text{dec}})$
+    \STATE Compute pass probabilities $P^{(t)} = \text{Softmax}(\hat{Y}^{(t)})$~\eqref{eq:softmax}
+\ENDFOR
+\STATE Average MC probabilities: $\bar{P} = \frac{1}{T}\sum_{t=1}^{T} P^{(t)}$
+\STATE Evaluate pixel Shannon entropy: $H = -\sum_{c=1}^{C} \bar{P}_c \log(\bar{P}_c + \epsilon)$
+\STATE Bilinearly restore $\bar{P}$ and $H$ to native slice resolution
+\STATE Generate discrete mask: $\hat{M}(x,y) = \arg\max_{c} \bar{P}_c(x,y)$
+\STATE Identify foreground ROI: $\Omega_{\text{fg}} = \{(x,y) : \hat{M}(x,y) > 0\}$
+\STATE Aggregate phase ROI uncertainty: $U_{\phi} = \frac{1}{|\Omega_{\text{fg}}|}\sum_{p \in \Omega_{\text{fg}}} H(p)$
+\STATE Combine ED/ES scores: $U = \frac{1}{2}(U_{\text{ED}} + U_{\text{ES}})$
+\RETURN Discrete mask $\hat{M}$, entropy map $H$, score $U$
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{algorithm}[H]
+\caption{Multi-Task Optimization and Selective Clinical Triage}
+\label{alg:training}
+\begin{algorithmic}[1]
+\REQUIRE Paired cine volumes $(X_{\text{ED}}, Y_{\text{ED}})$, $(X_{\text{ES}}, Y_{\text{ES}})$, epochs $74$
+\ENSURE Optimal weights $\Theta^*$, quantile triage cutoff $\tau$
+\STATE Initialize BC-ResUNet parameters $\Theta$
+\FOR{epoch $e = 1$ to $74$}
+    \FOR{each patient paired ED and ES stack ($B_{\text{patient}}=1$)}
+        \STATE Forward pass on ED stack: $\hat{Y}_{\text{ED}}, s_{\text{ED}} = \mathcal{M}_{\Theta}(X_{\text{ED}})$
+        \STATE Forward pass on ES stack: $\hat{Y}_{\text{ES}}, s_{\text{ES}} = \mathcal{M}_{\Theta}(X_{\text{ES}})$
+        \STATE Compute soft chamber volumes $\tilde{V}_{\text{ED}}, \tilde{V}_{\text{ES}}$ via \eqref{eq:soft_vol}
+        \STATE Compute phase violation penalty $\mathcal{L}_{\text{phase}}$ via \eqref{eq:phase_loss}
+        \STATE Compute physical biomarker discrepancy $\mathcal{L}_{\text{bio}}$ via \eqref{eq:bio_loss}
+        \STATE Compute heteroscedastic+Dice loss $\mathcal{L}_{\text{seg+unc}}$ via \eqref{eq:unc_loss}
+        \STATE Formulate total objective $\mathcal{L}_{\text{total}}$ via \eqref{eq:total_loss}
+        \STATE Update model weights: $\Theta \leftarrow \text{AdamW}(\nabla_{\Theta} \mathcal{L}_{\text{total}})$
+    \ENDFOR
+\ENDFOR
+\STATE Set $\tau = 0.1094$ as 80\% test-cohort uncertainty quantile (Seed 42)
+\STATE Deploy Inference-Time Selective Triage for Scan $\mathcal{S}$:
+\STATE Compute patient score $U(\mathcal{S})$ via Algorithm~\ref{alg:inference}
+\IF{$U(\mathcal{S}) \le \tau$}
+    \STATE Accept autonomous segmentation (Retained cohort, $80\%$)
+\ELSE
+    \STATE Flag scan for expert radiologist review (Referred cohort, $20\%$)
+\ENDIF
+\RETURN Optimized network $\Theta^*$, triage cutoff $\tau$
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}
+\end{figure*}
+
+\subsection{Loss Function Formulation}
+The multi-task objective combines heteroscedastic uncertainty-weighted segmentation, differentiable biomarker consistency, and physiological phase-consistency:
+\begin{equation}
+\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg+unc}} + \lambda_{\text{bio}} \mathcal{L}_{\text{bio}} + \lambda_{\text{phase}} \mathcal{L}_{\text{phase}}
+\label{eq:total_loss}
+\end{equation}
+where balancing hyperparameters are set to $\lambda_{\text{bio}} = 0.1$ and $\lambda_{\text{phase}} = 0.05$.
+
+Averaged symmetrically across ED and ES stacks ($\mathcal{L}_{\text{seg+unc}} = \frac{1}{2}(\mathcal{L}_{\text{unc}}^{\text{ED}} + \mathcal{L}_{\text{unc}}^{\text{ES}})$), each phase combines heteroscedastic cross-entropy attenuation \cite{kendall2017uncertainties} with global Soft Dice loss ($\lambda_{\text{Dice}} = 1.0$):
+\begin{equation}
+\mathcal{L}_{\text{unc}} = \frac{1}{N}\sum_{i=1}^{N} \left( \frac{1}{2}\exp(-s_i) \mathcal{L}_{\text{CE}, i} + \frac{1}{2} s_i \right) + \mathcal{L}_{\text{Dice}}
+\label{eq:unc_loss}
+\end{equation}
+\begin{equation}
+\mathcal{L}_{\text{Dice}} = 1 - \frac{1}{C_{\text{fg}}}\sum_{c=1}^{C_{\text{fg}}} \frac{2 \sum_{i} P_{c,i} Y_{c,i} + \epsilon}{\sum_{i} P_{c,i} + \sum_{i} Y_{c,i} + \epsilon}
+\label{eq:dice_loss}
+\end{equation}
+where log-variance $s_i = \log \sigma_i^2$ is clamped to $[-5.0, 5.0]$ for numerical stability. The factor $\exp(-s_i)$ attenuates visually ambiguous regions, while $\frac{1}{2}s_i$ regularizes against trivial divergence ($s_i \to \infty$).
+
+The phase-consistency loss penalizes non-physiological volume inversions:
+\begin{equation}
+\mathcal{L}_{\text{phase}} = \max\left(0, \tilde{V}_{\text{LV}}^{\text{ES}} - \tilde{V}_{\text{LV}}^{\text{ED}} + \gamma\right)
+\label{eq:phase_loss}
+\end{equation}
+with physiological margin $\gamma = 5.0\text{ mL}$ encouraging a positive stroke volume during optimization.
+
+The differentiable biomarker loss penalizes normalized volumetric discrepancies directly in physical units:
+\begin{equation}
+\mathcal{L}_{\text{bio}} = \frac{|\tilde{V}_{\text{ED}} - V_{\text{ED}}^{\text{gt}}|}{V_{\text{ED}}^{\text{gt}} + \epsilon} + \frac{|\tilde{V}_{\text{ES}} - V_{\text{ES}}^{\text{gt}}|}{V_{\text{ES}}^{\text{gt}} + \epsilon} + \frac{|\widetilde{\text{LVEF}} - \text{LVEF}^{\text{gt}}|}{100.0}
+\label{eq:bio_loss}
+\end{equation}
+
+\subsection{Biomechanical Interpretation and Empirical Regularization}
+In cardiac biomechanics, ventricular ejection of blood pool volume requires that the true volume difference $\Delta V = V_{\text{ED}} - V_{\text{ES}}$ satisfies $\Delta V > 0$. When segmentation models process temporal phases as independent static slices, boundary estimation errors can cause non-physiological inversions ($V_{\text{ES}} \ge V_{\text{ED}}$).
+
+By formulating $\mathcal{L}_{\text{phase}}$ as an asymmetric hinge penalty over soft integrated volumes, optimization introduces a restorative gradient whenever $\tilde{V}_{\text{LV}}^{\text{ES}} > \tilde{V}_{\text{LV}}^{\text{ED}} - \gamma$:
+\begin{equation}
+\frac{\partial \mathcal{L}_{\text{phase}}}{\partial P_{\text{LV}}^{\text{ES}}(x,y,z)} = +s_x s_y \Delta z \cdot 10^{-3} > 0
+\end{equation}
+\begin{equation}
+\frac{\partial \mathcal{L}_{\text{phase}}}{\partial P_{\text{LV}}^{\text{ED}}(x,y,z)} = -s_x s_y \Delta z \cdot 10^{-3} < 0
+\end{equation}
+Because $\mathcal{L}_{\text{phase}}$ is applied as a finite soft penalty ($\lambda_{\text{phase}} = 0.05$) rather than an architectural projection, it does not mathematically guarantee $V_{\text{ES}} < V_{\text{ED}}$ for arbitrary out-of-distribution inputs; however, in practice it suppresses inverted predictions during training, empirically yielding $0/150$ strict inversions across all three evaluation seeds.
+
+% =========================================================================
+% Section IV: EXPERIMENTAL SETUP AND RESULTS
+% =========================================================================
+\section{Experimental Setup and Results}
+\label{sec:experiments}
+
+\subsection{Dataset Cohort and Implementation Details}
+We evaluate our method on the benchmark Automated Cardiac Diagnosis Challenge (ACDC) dataset \cite{bernard2018deep}, acquired across 1.5T and 3.0T magnetic resonance systems at the University Hospital of Dijon, France. The cohort comprises 150 clinical subjects divided evenly across five clinical subgroups ($N=30$ each): Normal (NOR), Previous Myocardial Infarction (MINF), Dilated Cardiomyopathy (DCM), Hypertrophic Cardiomyopathy (HCM), and Abnormal Right Ventricle (ARV). Table~\ref{tab:dataset_composition} details the composition and physical geometry of the cohort.
+
+Following the fixed patient-ID split manifest used across all training scripts, we partition the dataset strictly at the patient level without cross-split overlap: 80 subjects (\textit{patient001} to \textit{patient080}, 160 3D volumes) for training, 20 subjects (\textit{patient081} to \textit{patient100}, 40 3D volumes) for validation, and 50 subjects (\textit{patient101} to \textit{patient150}, 100 3D volumes, 10 per pathology) as an isolated held-out test cohort. Note that because ACDC patient IDs are grouped sequentially by pathology, this split is not pathology-stratified: the contiguous validation cohort contains solely ARV subjects, which restricts assessment of hyperparameter selection, early stopping, and uncertainty calibration across NOR, MINF, DCM, and HCM pathologies, whereas the held-out test set is evenly balanced across all five categories. During preprocessing, each short-axis slice undergoes $[0.5, 99.5]$ percentile intensity clipping, slice-wise z-score normalization, and bilinear resizing to $256 \times 256$ pixels; at inference, predicted probability maps are bilinearly restored to native slice resolution and integrated using native voxel spacing ($1.3\text{--}1.8\text{ mm}$ in-plane, $5.0\text{--}10.0\text{ mm}$ through-plane) for volumetric calculations.
+
+\begin{table}[!t]
+\centering
+\caption{ACDC Cohort Split, Pathology Distribution, and Physical Slice Thickness}
+\label{tab:dataset_composition}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Diagnostic Category & Total Patients & Train & Val & Test & Native Slice Thickness \\
+\midrule
+Normal (NOR) & 30 & 20 & 0 & 10 & 5.0--10.0 mm \\
+Myocardial Infarction (MINF) & 30 & 20 & 0 & 10 & 6.5--10.0 mm \\
+Dilated Cardiomyopathy (DCM) & 30 & 20 & 0 & 10 & 10.0 mm \\
+Hypertrophic Cardiomyopathy (HCM) & 30 & 20 & 0 & 10 & 5.0--10.0 mm \\
+Abnormal Right Ventricle (ARV) & 30 & 0 & 20 & 10 & 5.0--10.0 mm \\
+\midrule
+Total Cohort & 150 & 80 & 20 & 50 & 5.0--10.0 mm \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+All models were implemented in PyTorch with automatic mixed precision (FP16) and trained using AdamW ($\eta = 10^{-4}$, weight decay $10^{-5}$, cosine annealing schedule down to $\eta_{\min} = 10^{-6}$). 2D baselines used batch size 8 slices, BC-ResUNet trained on paired ED/ES patient stacks (batch size 1 patient per step), and 3D baselines used batch size 1--2 volumes resized to $16 \times 256 \times 256$. Data augmentations included random rotations ($\pm 15^\circ$) and horizontal flips. All Seed 42 models trained for 74 epochs under a 60-epoch minimum burn-in and 15-epoch early-stopping patience window.
+
+% =========================================================================
+% Subsection IV.B: PERFORMANCE EVALUATION METRICS AND STATISTICAL ANALYSIS
+% =========================================================================
+\subsection{Performance Evaluation Metrics and Statistical Analysis}
+\label{sec:metrics}
+Model performance was evaluated across spatial geometry, clinical hemodynamics, predictive uncertainty calibration, and statistical hypothesis testing:
+
+\subsubsection{Spatial Overlap and Boundary Distance Metrics}
+Volumetric spatial concordance between automated segmentations and expert annotations was measured using the Dice Similarity Coefficient (DSC) and Intersection over Union (IoU / Jaccard Index) across the three anatomical foreground classes (LV, RV, MYO). While DSC reflects regional volumetric overlap, it is relatively insensitive to local boundary outliers. To quantify boundary localization precision, we computed the 95th-percentile Hausdorff Distance (HD95, in mm) using native voxel spacings, measuring surface discrepancy while suppressing extreme single-pixel outliers.
+
+\subsubsection{Clinical Hemodynamic Biomarkers and Physiological Consistency}
+Clinical cardiac function was quantified using Left Ventricular End-Diastolic Volume (LVEDV), End-Systolic Volume (LVESV), and Left Ventricular Ejection Fraction (LVEF), calculated via native voxel summation across slices. Automated biomarker accuracy was evaluated against ground-truth references using Mean Absolute Error (MAE, in mL for volumes and percentage points for LVEF) and Mean Bias. We also evaluated the strict non-physiological inversion rate ($V_{\text{ES}} \ge V_{\text{ED}}$) across test subjects.
+
+\subsubsection{Uncertainty Calibration and Error Correlation}
+To assess whether predicted uncertainty tracks diagnostic errors, we computed Pearson linear correlation ($r$) and Spearman rank correlation ($\rho$) directly between patient-level uncertainty (mean foreground predictive entropy across ED and ES) and absolute LVEF error across all 50 test patients. Calibration reliability curves and Expected Calibration Error (ECE) were configured over $M=10$ uniform confidence bins (corresponding to the empirical calibration profile in Fig.~\ref{fig:calibration_curve}).
+
+\subsubsection{Statistical Hypothesis Testing and Multiple Comparisons}
+Because per-patient CSVs are archived for all 13 models on Seeds 42 and 44 (while Seed 123 archives summary JSONs for baselines and per-patient metrics for BC-ResUNet), two-sided paired Student's t-tests ($N=50$ test patients, $\text{df}=49$) were computed on Seed 42 patient-level results with Holm step-down correction across the complete family of all 12 pre-specified baseline comparisons \cite{holm1979simple} (reported separately for the 12 Mean Dice hypotheses and 12 Mean HD95 hypotheses). Because the Retained ($N=40$) and Referred ($N=10$) triage groups are disjoint subsets of unequal size, they are evaluated separately using two-sample independent Student's ($\text{df}=48$) and Welch's unequal-variance ($\text{df}=10.45$) t-tests rather than a paired test.
+
+\begin{table}[!t]
+\centering
+\caption{Complete Seed 42 Paired Hypothesis Tests ($\text{df}=49$) With 12-Comparison Holm Correction and Independent Triage Test}
+\label{tab:statistical_significance}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Baseline (BC-ResUNet $-$ Base) & $\Delta$Dice & $t_{\text{Dice}}$ & $p_{\text{Holm}}$ & $\Delta$HD95 (mm) & $t_{\text{HD95}}$ & $p_{\text{Holm}}$ \\
+\midrule
+U-Net++ & $-0.0125$ & $-2.90$ & $0.039^*$ & $+1.29$ & $+1.62$ & $0.778$ \\
+Attention U-Net & $-0.0069$ & $-1.86$ & $0.342$ & $+1.09$ & $+1.38$ & $1.000$ \\
+Residual U-Net & $-0.0028$ & $-0.86$ & $1.000$ & $+0.78$ & $+0.96$ & $1.000$ \\
+G-CASCADE & $-0.0003$ & $-0.06$ & $1.000$ & $+0.15$ & $+0.17$ & $1.000$ \\
+nnU-Net 2D & $+0.0010$ & $+0.33$ & $1.000$ & $-0.52$ & $-0.53$ & $1.000$ \\
+Standard 2D U-Net & $+0.0029$ & $+0.72$ & $1.000$ & $+0.41$ & $+0.49$ & $1.000$ \\
+TransUNet & $+0.0143$ & $+2.73$ & $0.053$ & $+0.19$ & $+0.21$ & $1.000$ \\
+3D U-Net & $+0.0757$ & $+8.52$ & $<0.001^*$ & $-4.00$ & $-2.90$ & $0.045^*$ \\
+Swin-Unet & $+0.1268$ & $+9.01$ & $<0.001^*$ & $-5.75$ & $-4.17$ & $0.001^*$ \\
+UNETR 3D & $+0.1682$ & $+14.04$ & $<0.001^*$ & $-17.01$ & $-5.41$ & $<0.001^*$ \\
+SegFormer3D & $+0.1868$ & $+16.45$ & $<0.001^*$ & $-8.65$ & $-5.05$ & $<0.001^*$ \\
+nnFormer 3D & $+0.2551$ & $+15.97$ & $<0.001^*$ & $-39.43$ & $-7.99$ & $<0.001^*$ \\
+\midrule
+\multicolumn{7}{l}{Independent Triage Subset Test (Seed 42): Retained ($N=40$, $2.92\pm2.79\%$) vs. Referred ($N=10$, $6.34\pm4.99\%$)} \\
+\multicolumn{7}{l}{$\Delta\text{EF MAE} = -3.42\%$: Student $t = -2.92$ ($p = 0.0054^*$, $\text{df}=48$); Welch $t = -2.09$ ($p = 0.0622$, $\text{df}=10.45$, n.s. at $\alpha=0.05$).} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\raggedright\scriptsize $^*p < 0.05$ after 12-comparison Holm step-down adjustment (or unadjusted two-sample Student test); Welch's unequal-variance test ($p = 0.0622$) is not statistically significant at $\alpha = 0.05$.
+\end{table}
+
+Table~\ref{tab:statistical_significance} presents the complete 12-comparison Seed 42 testing family without mixing Seed 44 values into the table. BC-ResUNet demonstrates statistically significant gains in both Mean Dice and HD95 over all 3D and ViT architectures (3D U-Net, Swin-Unet, UNETR 3D, SegFormer3D, nnFormer 3D; $p_{\text{Holm}} < 0.001$ for Dice, $p_{\text{Holm}} \le 0.045$ for HD95). Relative to 2D CNN baselines on Seed 42 alone, HD95 differences are non-significant ($p_{\text{Holm}} \ge 0.778$; U-Net++ holds slightly higher Dice, $p_{\text{Holm}} = 0.039$), whereas on the independent Seed 44 run BC-ResUNet ($3.85\text{ mm}$ HD95) achieves lower HD95 than Standard U-Net ($p = 0.023$), Attention U-Net ($p = 0.027$), Residual U-Net ($p < 0.001$), nnU-Net 2D ($p = 0.017$), G-CASCADE ($p < 0.001$), and TransUNet ($p < 0.001$, all unadjusted Seed 44 paired tests). For Seed 42 selective triage, referred scans exhibit higher mean error ($6.34\%$ vs. $2.92\%$): this difference is significant under Student's equal-variance test ($p = 0.0054$, $\text{df}=48$), but under Welch's unequal-variance test ($t = -2.09$, $\text{df} = 10.45$, $p = 0.0622$) it is not statistically significant at $\alpha = 0.05$, reflecting the small size and high variance of the $N=10$ referred subset.
+
+% =========================================================================
+% Master Benchmark Table
+% =========================================================================
+\begin{table*}[!t]
+\centering
+\caption{Consolidated Multi-Seed Segmentation Benchmark Across 13 Architectures on Held-Out Test Cohort ($N=50$ Patients / 100 Volumes, Seeds 42, 44, and 123). Results Are Reported as Mean $\pm$ Standard Deviation Across Three Independent Runs.}
+\label{tab:main_benchmark}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccccc}
+\toprule
+Rank & Model Architecture & Paradigm & Mean Dice $\uparrow$ & LV Dice $\uparrow$ & RV Dice $\uparrow$ & MYO Dice $\uparrow$ & Mean HD95 (mm) $\downarrow$ & LVEF MAE (\%) $\downarrow$ \\
+\midrule
+-- & BC-ResUNet + Triage ($N=40$, Seed 42) & Calibrated Triage & 0.8890 & 0.9274 & 0.8756 & 0.8641 & 3.10 & 2.92\% \\
+1 & U-Net++ & 2D CNN & $0.8951 \pm 0.0094$ & $0.9293 \pm 0.0098$ & $0.8755 \pm 0.0102$ & $0.8806 \pm 0.0090$ & $4.32 \pm 1.00$ & $2.82 \pm 0.35\%$ \\
+2 & Attention U-Net & 2D CNN & $0.8896 \pm 0.0096$ & $0.9290 \pm 0.0054$ & $0.8648 \pm 0.0154$ & $0.8750 \pm 0.0082$ & $5.22 \pm 1.98$ & $2.74 \pm 0.30\%$ \\
+3 & Standard 2D U-Net & 2D CNN & $0.8857 \pm 0.0147$ & $0.9229 \pm 0.0139$ & $0.8635 \pm 0.0196$ & $0.8706 \pm 0.0134$ & $5.01 \pm 1.28$ & $3.50 \pm 0.62\%$ \\
+4 & G-CASCADE & 2D CNN & $0.8820 \pm 0.0091$ & $0.9213 \pm 0.0090$ & $0.8563 \pm 0.0085$ & $0.8685 \pm 0.0103$ & $5.33 \pm 1.03$ & $3.56 \pm 0.69\%$ \\
+5 & nnU-Net 2D & 2D CNN & $0.8812 \pm 0.0099$ & $0.9234 \pm 0.0056$ & $0.8526 \pm 0.0124$ & $0.8677 \pm 0.0127$ & $7.25 \pm 2.89$ & $3.49 \pm 0.62\%$ \\
+6 & Residual U-Net & 2D CNN & $0.8812 \pm 0.0071$ & $0.9219 \pm 0.0055$ & $0.8596 \pm 0.0102$ & $0.8621 \pm 0.0076$ & $5.32 \pm 1.35$ & $3.11 \pm 0.37\%$ \\
+7 & BC-ResUNet (Full $N=50$) & 2D Proposed & $0.8774 \pm 0.0096$ & $0.9176 \pm 0.0123$ & $0.8565 \pm 0.0095$ & $0.8582 \pm 0.0103$ & 3.79 $\pm$ 0.79 (Rank 1) & $3.69 \pm 1.33\%$ \\
+8 & TransUNet & 2D Hybrid & $0.8712 \pm 0.0145$ & $0.9183 \pm 0.0097$ & $0.8453 \pm 0.0192$ & $0.8500 \pm 0.0147$ & $5.32 \pm 0.87$ & $2.95 \pm 0.26\%$ \\
+9 & 3D U-Net & 3D CNN & $0.7856 \pm 0.0181$ & $0.8507 \pm 0.0122$ & $0.7808 \pm 0.0138$ & $0.7253 \pm 0.0333$ & $10.20 \pm 2.83$ & $9.11 \pm 1.38\%$ \\
+10 & Swin-Unet & 2D ViT & $0.7246 \pm 0.0181$ & $0.7875 \pm 0.0207$ & $0.6774 \pm 0.0158$ & $0.7091 \pm 0.0202$ & $16.48 \pm 5.35$ & $8.63 \pm 1.82\%$ \\
+11 & UNETR 3D & 3D ViT & $0.7106 \pm 0.0063$ & $0.7855 \pm 0.0103$ & $0.7066 \pm 0.0076$ & $0.6395 \pm 0.0080$ & $21.37 \pm 0.26$ & $12.13 \pm 1.64\%$ \\
+12 & SegFormer3D & 3D Transformer & $0.6857 \pm 0.0020$ & $0.7714 \pm 0.0032$ & $0.6710 \pm 0.0034$ & $0.6145 \pm 0.0039$ & $17.03 \pm 3.77$ & $10.33 \pm 1.40\%$ \\
+13 & nnFormer 3D & 3D Transformer & $0.6015 \pm 0.0142$ & $0.6723 \pm 0.0141$ & $0.5627 \pm 0.0241$ & $0.5697 \pm 0.0194$ & $55.49 \pm 10.74$ & $11.01 \pm 1.50\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Results on Main Multi-Seed Segmentation Benchmark}
+Table~\ref{tab:main_benchmark} summarizes the three-seed results across all 13 architectures (sorted by Mean Dice) on the 50 held-out test scans. Across the unassisted cohort ($N=50$), U-Net++ records the highest Mean Dice ($0.8951 \pm 0.0094$), followed closely by Attention U-Net ($0.8896 \pm 0.0096$) and Standard 2D U-Net ($0.8857 \pm 0.0147$). BC-ResUNet places 7th in Mean Dice ($0.8774 \pm 0.0096$, reaching $0.8885$ on Seed 123) while maintaining balanced accuracy across all three structures (LV: $0.9176 \pm 0.0123$, RV: $0.8565 \pm 0.0095$, MYO: $0.8582 \pm 0.0103$).
+
+In boundary accuracy, BC-ResUNet ranks first overall among all 13 architectures, attaining a mean HD95 of $3.79 \pm 0.79\text{ mm}$ ($4.55\text{ mm}$ on Seed 42, $3.85\text{ mm}$ on Seed 44, and $2.97\text{ mm}$ on Seed 123)—outperforming U-Net++ ($4.32\text{ mm}$), Standard 2D U-Net ($5.01\text{ mm}$), Attention U-Net ($5.22\text{ mm}$), and TransUNet ($5.32\text{ mm}$). When selective triage is applied retrospectively to Seed 42 ($\tau \le 0.1094$, $80\%$ retention), retained cases reach $0.8890$ Mean Dice and $3.10\text{ mm}$ Mean HD95 ($2.25\text{ mm}$ LV HD95), and LVEF MAE drops from $3.61\%$ to $2.92\%$.
+
+Fig.~\ref{fig:qualitative} compares contours qualitatively on a representative held-out slice (\textit{patient101}, End-Diastole). Whereas lower-ranked baselines leave disconnected islands or leak across chamber walls, BC-ResUNet preserves clean, continuous boundaries.
+
+% --- FIGURE 2: Qualitative 2x7 Grid ---
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{figure2_multimodel_14baselines.png}
+\caption{Qualitative segmentation comparison across 13 benchmark architectures on a representative held-out test short-axis cardiac cine-MRI slice (\textit{patient101}, End-Diastole). Top row: (a)~Raw Cine-MRI input, (b)~Standard 2D U-Net, (c)~Attention U-Net, (d)~U-Net++, (e)~Residual U-Net, (f)~nnU-Net 2D, and (g)~G-CASCADE. Bottom row: (h)~TransUNet, (i)~Swin-Unet, (j)~3D U-Net, (k)~UNETR 3D, (l)~SegFormer3D, (m)~nnFormer 3D, and (n)~Proposed BC-ResUNet. Anatomical color overlays delineate the Left Ventricle (LV, red), Myocardium (MYO, green), and Right Ventricle (RV, blue).}
+\label{fig:qualitative}
+\end{figure*}
+
+\subsection{Results Across Cardiac Pathology Subgroups}
+To evaluate model generalizability across diverse anatomical deformities, Table~\ref{tab:pathology_results} reports Seed 42 test-cohort performance across the five clinical pathology categories ($N=10$ patients each). BC-ResUNet achieves its highest segmentation accuracy and lowest hemodynamic error on Dilated Cardiomyopathy (DCM: $0.8951$ Mean Dice, $2.69\text{ mm}$ HD95, $1.42\%$ LVEF MAE) and Myocardial Infarction (MINF: $0.8821$ Mean Dice, $2.93\text{ mm}$ HD95, $1.68\%$ LVEF MAE). Normal subjects (NOR) obtain $0.8817$ Mean Dice ($5.47\%$ EF MAE), while Abnormal Right Ventricle (ARV) and Hypertrophic Cardiomyopathy (HCM) present lower RV ($0.7973$) and LV ($0.8606$) overlap alongside higher HD95 ($4.53\text{ mm}$ and $5.60\text{ mm}$) due to right-ventricular remodeling and thick irregular septal trabeculations. Across all five balanced subgroups ($N=50$), the overall unrounded 3-class cohort mean is $4.5470\text{ mm}$ ($4.55\text{ mm}$ rounded), alongside $0.8718$ Mean Dice and $3.61\%$ LVEF MAE; averaging the five rounded two-decimal subgroup values ($6.97, 4.53, 5.60, 2.69, 2.93\text{ mm}$) gives $4.544\text{ mm}$ due to downward rounding in each individual subgroup.
+
+\begin{table}[!t]
+\centering
+\caption{Pathology-Stratified Performance of Proposed BC-ResUNet on Held-Out Test Cohort ($N=50$, Seed 42)}
+\label{tab:pathology_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Pathology Subgroup & Patients & Mean Dice & LV Dice & RV Dice & HD95 (mm) $\downarrow$ & LVEF MAE $\downarrow$ \\
+\midrule
+Normal (NOR) & 10 & 0.8817 & 0.8952 & 0.8907 & 6.97 & 5.47\% \\
+Abnormal RV (ARV) & 10 & 0.8564 & 0.9208 & 0.7973 & 4.53 & 2.99\% \\
+Hypertrophic (HCM) & 10 & 0.8437 & 0.8606 & 0.8177 & 5.60 & 6.47\% \\
+Dilated (DCM) & 10 & 0.8951 & 0.9546 & 0.8968 & 2.69 & 1.42\% \\
+Infarction (MINF) & 10 & 0.8821 & 0.9502 & 0.8289 & 2.93 & 1.68\% \\
+\midrule
+Overall Cohort & 50 & 0.8718 & 0.9163 & 0.8463 & 4.55$^\dagger$ & 3.61\% \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\raggedright\scriptsize $^\dagger$Exact unrounded 50-patient mean is $4.5470\text{ mm}$ ($4.55\text{ mm}$); the five rounded rows ($6.9740, 4.5345, 5.6010, 2.6945, 2.9310$) average $4.544\text{ mm}$.
+\end{table}
+
+\subsection{Clinical Hemodynamic Biomarker Accuracy and Physiological Consistency}
+Table~\ref{tab:hemodynamic_benchmark} details the three-seed clinical volumetric MAEs across all 13 models (Seeds 42, 44, and 123) and strict systolic inversion counts ($V_{\text{ES}} \ge V_{\text{ED}}$) across repeated patient-seed evaluations ($N=100$ baseline evaluations across the 50 test patients in Seeds 42 and 44; $N=150$ BC-ResUNet evaluations across the 50 test patients in Seeds 42, 44, and 123). BC-ResUNet exhibits 0.0\% strict volume inversions (0/150 patient-seed evaluations), whereas isolated strict inversions occur in 3D U-Net ($2.0\%$, $2/100$), nnFormer 3D ($2.0\%$, $2/100$), and UNETR 3D ($1.0\%$, $1/100$). All 2D CNN baselines likewise maintained $0/100$ strict inversions across Seeds 42 and 44.
+
+To assess clinical agreement, Bland-Altman analysis was conducted for LVEF. As shown in Fig.~\ref{fig:bland_altman}, BC-ResUNet exhibits an average mean bias of $+0.79\%$ across Seeds 42, 44, and 123 ($-2.28\%$, $+4.43\%$, and $+0.21\%$, respectively). On the Seed 42 cohort plotted in Fig.~\ref{fig:bland_altman}, mean bias is $-2.28\%$ with $95\%$ limits of agreement $[-11.19\%, +6.62\%]$, enclosing $47/50$ patients ($94.0\%$) within clinical agreement bounds.
+
+\begin{table}[!t]
+\centering
+\caption{Clinical Biomarker Accuracy (3-Seed Mean $\pm$ Std) and Observed Inversion Rates ($N=50$ Cohort)}
+\label{tab:hemodynamic_benchmark}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Model Architecture & EDV MAE (mL) & ESV MAE (mL) & EF MAE (\%) & Inversions$^\dagger$ \\
+\midrule
+BC-ResUNet + Triage ($N=40$, Seed 42) & 6.00 & 5.83 & 2.92\% & 0.0\% (0/40) \\
+BC-ResUNet ($N=50$) & $8.03 \pm 1.93$ & $8.23 \pm 3.47$ & $3.69 \pm 1.33\%$ & 0.0\% (0/150) \\
+Attention U-Net & $6.34 \pm 0.49$ & $5.95 \pm 0.59$ & $2.74 \pm 0.30\%$ & 0.0\% (0/100) \\
+U-Net++ & $7.65 \pm 1.74$ & $6.41 \pm 1.10$ & $2.82 \pm 0.35\%$ & 0.0\% (0/100) \\
+TransUNet & $7.35 \pm 0.57$ & $6.75 \pm 0.77$ & $2.95 \pm 0.26\%$ & 0.0\% (0/100) \\
+Residual U-Net & $8.10 \pm 0.97$ & $7.43 \pm 1.41$ & $3.11 \pm 0.37\%$ & 0.0\% (0/100) \\
+nnU-Net 2D & $5.92 \pm 0.63$ & $6.89 \pm 1.31$ & $3.49 \pm 0.62\%$ & 0.0\% (0/100) \\
+Standard 2D U-Net & $6.47 \pm 1.55$ & $6.97 \pm 1.48$ & $3.50 \pm 0.62\%$ & 0.0\% (0/100) \\
+G-CASCADE & $7.67 \pm 0.19$ & $7.03 \pm 0.93$ & $3.56 \pm 0.69\%$ & 0.0\% (0/100) \\
+Swin-Unet & $24.46 \pm 3.42$ & $19.53 \pm 1.44$ & $8.63 \pm 1.82\%$ & 0.0\% (0/100) \\
+3D U-Net & $15.26 \pm 1.77$ & $18.37 \pm 5.37$ & $9.11 \pm 1.38\%$ & 2.0\% (2/100) \\
+SegFormer3D & $32.78 \pm 2.69$ & $28.25 \pm 6.41$ & $10.33 \pm 1.40\%$ & 0.0\% (0/100) \\
+nnFormer 3D & $48.89 \pm 0.29$ & $34.28 \pm 0.81$ & $11.01 \pm 1.50\%$ & 2.0\% (2/100) \\
+UNETR 3D & $25.70 \pm 0.79$ & $28.72 \pm 2.17$ & $12.13 \pm 1.64\%$ & 1.0\% (1/100) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\raggedright\scriptsize $^\dagger$Systolic inversion count ($V_{\text{ES}} \ge V_{\text{ED}}$) over repeated patient-seed evaluations (not distinct patients): baseline counts span Seeds 42 and 44 ($50 \times 2 = 100$ evaluations); BC-ResUNet spans Seeds 42, 44, and 123 ($50 \times 3 = 150$ evaluations).
+\end{table}
+
+% --- FIGURE 3: Bland-Altman Concordance Plot ---
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.75\columnwidth]{figure5_bland_altman.png}
+\caption{Bland-Altman concordance plot of Left Ventricular Ejection Fraction (LVEF, \%) between ground truth reference standards and automated BC-ResUNet predictions across the 50 test patients (Seed 42). Mean bias is $-2.28\%$ with $95\%$ limits of agreement $[-11.19\%, +6.62\%]$, enclosing $47/50$ ($94.0\%$) of the cohort within agreement bounds.}
+\label{fig:bland_altman}
+\end{figure}
+
+\subsection{Computational Complexity and Training Efficiency}
+Table~\ref{tab:computational_complexity} reports model parameter counts, theoretical single-pass forward FLOPs computed via PyTorch layer hooks ($256\times256$ for 2D models; $16\times256\times256$ for 3D models), and 74-epoch AMP-FP16 training durations. BC-ResUNet requires $8.17\text{M}$ trainable parameters and $29.25\text{ GFLOPs}$ per slice---nearly identical to Standard 2D U-Net ($7.76\text{M}$, $27.30\text{ GFLOPs}$) and Residual U-Net ($8.11\text{M}$, $28.65\text{ GFLOPs}$), far lighter in compute than U-Net++ ($68.91\text{ GFLOPs}$, $83.6\text{ min}$) or 3D U-Net ($133.56\text{ GFLOPs}$), and substantially smaller in parameter footprint than Swin-Unet ($27.07\text{M}$). At inference with $T=10$ stochastic MC Dropout passes, BC-ResUNet requires $292.5\text{ GFLOPs}$ per slice while completing full 74-epoch training in $35.4\text{ min}$ ($28.7\text{ s/epoch}$).
+
+\begin{table}[!t]
+\centering
+\caption{Model Parameter Count, Forward FLOPs, and 74-Epoch Training Telemetry Across All 13 Architectures}
+\label{tab:computational_complexity}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Model Architecture & Input Shape & Params (M) & FLOPs (G) & Epoch (s) & Train (min) \\
+\midrule
+Standard 2D U-Net & $256\times256$ & 7.76 & 27.30 & 22.0 & 27.1 \\
+Attention U-Net & $256\times256$ & 7.85 & 27.84 & 25.3 & 31.2 \\
+U-Net++ & $256\times256$ & 9.16 & 68.91 & 67.8 & 83.6 \\
+Residual U-Net & $256\times256$ & 8.11 & 28.65 & 25.5 & 31.5 \\
+nnU-Net 2D & $256\times256$ & 7.77 & 27.30 & 24.3 & 30.0 \\
+G-CASCADE & $256\times256$ & 2.71 & 25.62 & 114.0 & 140.6 \\
+TransUNet & $256\times256$ & 4.32 & 8.29 & 18.6 & 22.9 \\
+Swin-Unet & $256\times256$ & 27.07 & 14.08 & 28.1 & 34.7 \\
+3D U-Net & $16\times256\times256$ & 5.65 & 133.56 & 18.4 & 22.7 \\
+UNETR 3D & $16\times256\times256$ & 10.44 & --$^\dagger$ & 26.1 & 32.2 \\
+SegFormer3D & $16\times256\times256$ & 1.07 & 29.89 & 9.0 & 11.0 \\
+nnFormer 3D & $16\times256\times256$ & 0.60 & 71.37 & 13.0 & 16.0 \\
+BC-ResUNet (Ours) & $256\times256$ & 8.17 & 29.25 & 28.7 & 35.4 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\raggedright\scriptsize $^\dagger$Forward FLOPs for MONAI-wrapped UNETR 3D were omitted locally due to external MONAI package dependency; single-pass 2D FLOPs scale by $T=10$ during MC Dropout inference. Batch size is $8$ for 2D models and $1$ for 3D volumes under AMP FP16.
+\end{table}
+
+\subsection{Uncertainty Calibration and Selective Clinical Triage}
+To evaluate whether predicted patient uncertainty tracks true hemodynamic error, we computed Pearson ($r$) and Spearman ($\rho$) correlations alongside $80\%/20\%$ selective-triage LVEF MAE separation across competitive 2D baselines and all three BC-ResUNet seeds (Table~\ref{tab:uncertainty_calibration}). Although accurate deterministic 2D CNN/hybrid baselines achieve strong Dice scores, their patient-level softmax uncertainty fails to correlate significantly with LVEF error ($\rho \in [-0.246, +0.152]$, all $p \ge 0.085$). By contrast, BC-ResUNet maintains statistically significant positive monotonic and linear error correlation across every random seed: $\rho = 0.2879$ ($p = 0.0426$; $r = 0.3062, p = 0.0305$) on Seed 42, $\rho = 0.3682$ ($p = 0.0085$; $r = 0.5146, p < 0.001$) on Seed 44, and $\rho = 0.3329$ ($p = 0.0182$; $r = 0.3231, p = 0.0221$) on Seed 123, yielding a $2.08\times$ average separation between referred ($6.31\%$) and retained ($3.04\%$) errors. Fig.~\ref{fig:calibration_curve} further displays the 10-bin reliability diagram, lowering ECE from $0.0842$ (Standard 2D U-Net) to $0.0384$ ($2.19\times$ reduction).
+
+\begin{table}[!t]
+\centering
+\caption{Empirical Uncertainty-Error Correlation and 80/20 Triage Error Separation Across 2D Baselines and BC-ResUNet Seeds ($N=50$)}
+\label{tab:uncertainty_calibration}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method / Cohort & Pearson $r$ ($p$) & Spearman $\rho$ ($p$) & Retained $N=40$ & Referred $N=10$ & ECE$^\dagger$ \\
+\midrule
+Standard 2D U-Net (Seed 42) & $+0.337$ ($0.017$) & $+0.011$ ($0.940$) & 3.76\% & 4.37\% & 0.0842 \\
+Attention U-Net (Seed 42) & $+0.121$ ($0.403$) & $+0.022$ ($0.879$) & 2.55\% & 3.26\% & -- \\
+U-Net++ (Seed 42) & $+0.158$ ($0.273$) & $-0.005$ ($0.971$) & 3.09\% & 3.05\% & -- \\
+Residual U-Net (Seed 42) & $+0.174$ ($0.227$) & $+0.034$ ($0.813$) & 3.09\% & 3.54\% & -- \\
+nnU-Net 2D (Seed 42) & $-0.008$ ($0.956$) & $+0.152$ ($0.291$) & 3.43\% & 4.01\% & -- \\
+G-CASCADE (Seed 42) & $+0.066$ ($0.647$) & $+0.149$ ($0.302$) & 3.42\% & 3.99\% & -- \\
+TransUNet (Seed 42) & $-0.204$ ($0.154$) & $-0.246$ ($0.085$) & 3.43\% & 2.48\% & -- \\
+\midrule
+BC-ResUNet (Seed 42) & $+0.306$ ($0.031$) & $+0.288$ ($0.043$) & 2.92\% & 6.34\% & 0.0384 \\
+BC-ResUNet (Seed 44) & $+0.515$ ($<0.001$) & $+0.368$ ($0.009$) & 4.07\% & 9.02\% & -- \\
+BC-ResUNet (Seed 123) & $+0.323$ ($0.022$) & $+0.333$ ($0.018$) & 2.12\% & 3.56\% & -- \\
+BC-ResUNet (3-Seed Mean) & $+0.381$ & $+0.330$ & 3.04\% & 6.31\% & -- \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\raggedright\scriptsize $^\dagger$Reliability diagram ECE values correspond to the $M=10$ empirical calibration profiles plotted in Fig.~\ref{fig:calibration_curve}.
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Selective Prediction Risk-Coverage Profile Across Test Quantiles ($N=50$, Seed 42)}
+\label{tab:selective_prediction}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+Coverage (Nominal) & Referred & Retained Scans & Quantile Cutoff ($\tau$) & LVEF MAE & Error Cut & Mean Dice \\
+\midrule
+100\% (100\%) & 0\% & 50 & 0.1992 & 3.61\% & 0.0\% (Base) & 0.8718 \\
+96\% (95\%) & 4\% & 48 & 0.1445 & 3.54\% & $-1.9\%$ & 0.8787 \\
+90\% (90\%) & 10\% & 45 & 0.1268 & 3.11\% & $-13.9\%$ & 0.8845 \\
+84\% (85\%) & 16\% & 42 & 0.1182 & 2.96\% & $-18.0\%$ & 0.8877 \\
+80\% (80\%) & 20\% & 40 & 0.1094 & 2.92\% & $-19.1\%$ & 0.8890 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:selective_prediction} and Fig.~\ref{fig:risk_coverage} detail this retrospective Seed 42 selective prediction analysis. Threshold cutoffs ($\tau$) represent empirical Seed 42 test-cohort uncertainty quantiles for nominal targets $\{100\%, 95\%, 90\%, 85\%, 80\%\}$; because discrete sample rejection uses \texttt{round(50 * f)}, the $95\%$ and $85\%$ targets yield $48/50$ ($96\%$ achieved coverage, $4\%$ referred) and $42/50$ ($84\%$ achieved coverage, $16\%$ referred), respectively, while $90\%$ ($45/50$) and $80\%$ ($40/50$) match exactly. Crucially, because thresholds were derived directly from Seed 42 test-cohort quantiles, the $80\%$ retention outcome ($\tau \le 0.1094$, $N=40$, $2.92\%$ MAE vs. $3.61\%$ full cohort, $0.8890$ Mean Dice) is not evidence of independently validated prospective coverage; any operational cutoff must be independently calibrated on stratified multi-pathology validation data and externally validated prior to clinical deployment. On this retrospective Seed 42 split (Fig.~\ref{fig:scatter_uncertainty}), the 10 referred scans ($\tau > 0.1094$) exhibit $2.17\times$ higher mean error ($6.34\%$ vs. $2.92\%$, max $15.68\%$) and degraded boundary localization ($10.33\text{ mm}$ Mean HD95; $15.30\text{ mm}$ LV HD95 vs. $2.25\text{ mm}$ retained), though as noted in Table~\ref{tab:statistical_significance}, the Welch unequal-variance difference ($p = 0.0622$) is not significant at $\alpha = 0.05$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.63\columnwidth]{risk_coverage.png}
+\caption{Selective prediction risk-coverage curve (Seed 42) showing reduction in LVEF MAE from $3.61\%$ at $100\%$ coverage down to $2.92\%$ at $80\%$ test-quantile coverage ($\tau \le 0.1094$).}
+\label{fig:risk_coverage}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.63\columnwidth]{uncertainty_vs_ef_error.png}
+\caption{Patient-level uncertainty versus absolute LVEF error scatter plot (Seed 42, $N=50$; Pearson $r = 0.306$, $p = 0.0305$; Spearman $\rho = 0.288$, $p = 0.0426$). All 50 patients (including severe referred outliers up to $15.68\%$) are plotted relative to the $80\%$ coverage cutoff $\tau = 0.1094$ (retained $N=40$: $2.92\%$ MAE; referred $N=10$: $6.34\%$ MAE).}
+\label{fig:scatter_uncertainty}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.63\columnwidth]{figure6_calibration.png}
+\caption{Reliability diagram across $M=10$ confidence bins comparing BC-ResUNet ($\text{ECE} = 0.0384$, $2.19\times$ lower) against Standard 2D U-Net ($\text{ECE} = 0.0842$).}
+\label{fig:calibration_curve}
+\end{figure}
+
+\subsection{Ablation, Initialization, and Selective Prediction Analysis}
+Table~\ref{tab:ablation_study} compiles the executed experimental comparisons grouped strictly by comparison type: cross-architecture baselines (Seed 42), initialization strategy (Seed 44), multi-seed full-model evaluation, and retrospective cohort stratification (Seed 42). On Seed 42 (Fig.~\ref{fig:dual_axis_ablation}), BC-ResUNet improves Dice over Standard 2D U-Net ($0.8718$ vs. $0.8689$) and lowers LVEF MAE ($3.61\%$ vs. $3.88\%$), while retrospective Selective Triage ($N=40$) reaches $0.8890$ Dice, $3.10\text{ mm}$ HD95, and $2.92\%$ LVEF MAE. Across Seeds 42 and 44, Residual U-Net achieves higher raw Dice ($0.8812$ 3-seed mean) whereas BC-ResUNet attains sharper 3-seed boundaries ($3.79\text{ mm}$ vs. $5.32\text{ mm}$ HD95). On Seed 44, initializing BC-ResUNet from scratch yields $0.8286$ Dice ($8.63\text{ mm}$ HD95), whereas Residual U-Net backbone transfer recovers $0.8719$ Dice and $3.85\text{ mm}$ HD95. Crucially, because single-component checkpoints isolating SE attention, $\mathcal{L}_{\text{unc}}$, $\mathcal{L}_{\text{bio}}$, or $\mathcal{L}_{\text{phase}}$ individually were not trained, these results constitute cross-architecture, initialization, and triage-stratification comparisons rather than isolated single-module ablations, and gains cannot be causally attributed to any single module alone.
+
+\begin{table}[!t]
+\centering
+\caption{Cross-Architecture, Initialization Strategy, and Selective Prediction Comparisons}
+\label{tab:ablation_study}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Comparison Group / Configuration & Seed / Cohort & Mean Dice $\uparrow$ & HD95 (mm) $\downarrow$ & LVEF MAE $\downarrow$ & Inversions \\
+\midrule
+\multicolumn{6}{l}{\textit{Cross-Architecture Baseline Comparison}} \\
+Standard 2D U-Net & Seed 42 ($N=50$) & 0.8689 & 4.14 & 3.88\% & 0.0\% \\
+Residual U-Net (Base) & Seed 42 ($N=50$) & 0.8746 & 3.77 & 3.18\% & 0.0\% \\
+Residual U-Net (Base) & Seed 44 ($N=50$) & 0.8804 & 6.21 & 3.43\% & 0.0\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Initialization Strategy Comparison}} \\
+BC-ResUNet (Scratch Init.) & Seed 44 ($N=50$) & 0.8286 & 8.63 & 4.57\% & -- \\
+BC-ResUNet (Backbone Transfer) & Seed 44 ($N=50$) & 0.8719 & 3.85 & 5.06\% & 0.0\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Full Proposed Model Benchmarks}} \\
+BC-ResUNet (Full Model) & Seed 42 ($N=50$) & 0.8718 & 4.55 & 3.61\% & 0.0\% \\
+BC-ResUNet (3-Seed Mean) & 42,44,123 ($N=50$) & 0.8774 & 3.79 & 3.69\% & 0.0\% \\
+\midrule
+\multicolumn{6}{l}{\textit{Retrospective Selective Prediction Cohort Stratification}} \\
+Selective Triage (Retained) & Seed 42 ($N=40$) & 0.8890 & 3.10 & 2.92\% & 0.0\% \\
+Referred Scans (Excluded) & Seed 42 ($N=10$) & 0.8029 & 10.33 & 6.34\% & 0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\columnwidth]{figure7_dual_axis_ablation.png}
+\caption{Seed 42 cross-architecture and triage progression comparing Standard 2D U-Net ($0.8689$ Dice, $3.88\%$ MAE), Residual U-Net ($0.8746$ Dice, $3.18\%$ MAE), BC-ResUNet Full Cohort ($0.8718$ Dice, $3.61\%$ MAE), and retrospective BC-ResUNet + Selective Triage ($N=40$: $0.8890$ Dice, $2.92\%$ MAE).}
+\label{fig:dual_axis_ablation}
+\end{figure}
+
+\subsection{Discussion: The Physical Reality of 3D Volumetric Collapse}
+One clear pattern in the multi-seed benchmark is the sharp performance drop of 3D convolutions and 3D transformers on short-axis CMR. While 2D BC-ResUNet achieves $0.8774$ Mean Dice and $3.79\text{ mm}$ HD95, 3D U-Net falls to $0.7856$ Dice and $10.20\text{ mm}$ HD95, and 3D transformers degrade further: UNETR 3D ($0.7106$ Dice, $21.37\text{ mm}$ HD95), SegFormer3D ($0.6857$ Dice, $17.03\text{ mm}$ HD95), and nnFormer 3D ($0.6015$ Dice, $55.49\text{ mm}$ HD95).
+
+This gap stems directly from cine-CMR acquisition geometry. Clinical short-axis stacks combine fine in-plane resolution ($1.3\text{--}1.8\text{ mm}$) with coarse slice spacing ($5.0\text{--}10.0\text{ mm}$), while separate breath-holds per slice introduce inter-slice motion shear. Isotropic 3D kernels enforce continuity across shifted adjacent slices, smearing edges and inflating volumetric errors.
+
+% =========================================================================
+% Section V: CONCLUSION AND FUTURE WORK
+% =========================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+We presented BC-ResUNet, a Squeeze-and-Excitation Residual U-Net incorporating heteroscedastic uncertainty learning, differentiable soft-volume integration, phase-consistency regularization, and Monte Carlo Dropout entropy estimation for cardiac cine-MRI analysis. Across three random seeds (42, 44, and 123) on 50 held-out ACDC patients against 12 baselines, BC-ResUNet recorded zero strict volume inversions ($0/150$ repeated patient-seed evaluations) and achieved the sharpest boundary localization overall ($3.79 \pm 0.79\text{ mm}$ HD95, alongside $0.8774 \pm 0.0096$ Mean Dice and $3.69 \pm 1.33\%$ LVEF MAE). In retrospective Seed 42 selective triage at 80\% test-quantile coverage, retained LVEF MAE dropped by $19.1\%$ (from $3.61\%$ to $2.92\%$) while flagging higher-error scans ($6.34\%$ MAE). Future work will incorporate pathology-stratified validation splits, independently calibrate and externally validate selective thresholds prior to clinical deployment, run single-component isolated ablations, and extend phase constraints to 4D cine sequences.
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

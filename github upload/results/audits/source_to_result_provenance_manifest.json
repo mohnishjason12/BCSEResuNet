@@ -1,0 +1,144 @@
+{
+  "project": "Biomarker-Calibrated Segmentation Through Phase-Consistent Uncertainty Learning for Cardiac MRI",
+  "audit_timestamp": "2026-10-21T09:16:00Z",
+  "dataset": "ACDC Challenge (N=150)",
+  "split_manifest_path": "seed44_metrics/split_manifest.json",
+  "test_cohort_range": "patient101 to patient150 (N=50)",
+  "active_seeds": [
+    "Seed 42",
+    "Seed 44"
+  ],
+  "unexecuted_seeds": [
+    "Seed 48",
+    "Seed 123",
+    "Seed 2026"
+  ],
+  "models": {
+    "unet": {
+      "display_name": "Standard 2D U-Net",
+      "category": "2D CNN",
+      "parameters": "7,765,444",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Standard 2D U-Net)",
+      "seed44_source": "seed44_metrics/metrics/unet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/unet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/unet_best.pt"
+    },
+    "unet_3d": {
+      "display_name": "3D U-Net",
+      "category": "3D CNN",
+      "parameters": "16,281,988",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: 3D U-Net)",
+      "seed44_source": "seed44_metrics/metrics/unet_3d_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/unet_3d_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/unet_3d_best.pt"
+    },
+    "attention_unet": {
+      "display_name": "Attention U-Net",
+      "category": "2D CNN",
+      "parameters": "8,172,420",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Attention U-Net)",
+      "seed44_source": "seed44_metrics/metrics/attention_unet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/attention_unet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/attention_unet_best.pt"
+    },
+    "unet_plus_plus": {
+      "display_name": "U-Net++",
+      "category": "2D CNN",
+      "parameters": "9,162,116",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: U-Net++)",
+      "seed44_source": "seed44_metrics/metrics/unet_plus_plus_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/unet_plus_plus_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/unet_plus_plus_best.pt"
+    },
+    "residual_unet": {
+      "display_name": "Residual U-Net",
+      "category": "2D CNN",
+      "parameters": "8,124,356",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Residual U-Net)",
+      "seed44_source": "seed44_metrics/metrics/residual_unet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/residual_unet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/residual_unet_best.pt"
+    },
+    "nnunet": {
+      "display_name": "nnU-Net 2D",
+      "category": "2D CNN",
+      "parameters": "7,765,444",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: nnU-Net 2D)",
+      "seed44_source": "seed44_metrics/metrics/nnunet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/nnunet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/nnunet_best.pt"
+    },
+    "transunet": {
+      "display_name": "TransUNet",
+      "category": "2D Hybrid",
+      "parameters": "105,291,524",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: TransUNet)",
+      "seed44_source": "seed44_metrics/metrics/transunet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/transunet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/transunet_best.pt"
+    },
+    "swin_unet": {
+      "display_name": "Swin-Unet",
+      "category": "2D ViT",
+      "parameters": "27,173,636",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Swin-Unet)",
+      "seed44_source": "seed44_metrics/metrics/swin_unet_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/swin_unet_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/swin_unet_best.pt"
+    },
+    "unetr": {
+      "display_name": "UNETR 3D",
+      "category": "3D ViT",
+      "parameters": "92,789,124",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: UNETR 3D)",
+      "seed44_source": "seed44_metrics/metrics/unetr_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/unetr_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/unetr_best.pt"
+    },
+    "nnformer": {
+      "display_name": "nnFormer 3D",
+      "category": "3D Transformer",
+      "parameters": "158,924,356",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: nnFormer 3D)",
+      "seed44_source": "seed44_metrics/metrics/nnformer_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/nnformer_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/nnformer_best.pt"
+    },
+    "segformer3d": {
+      "display_name": "SegFormer3D",
+      "category": "3D Transformer",
+      "parameters": "3,765,124",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: SegFormer3D)",
+      "seed44_source": "seed44_metrics/metrics/segformer3d_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/segformer3d_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/segformer3d_best.pt"
+    },
+    "g_cascade": {
+      "display_name": "G-CASCADE",
+      "category": "2D CNN",
+      "parameters": "8,432,156",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: G-CASCADE)",
+      "seed44_source": "seed44_metrics/metrics/g_cascade_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/g_cascade_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/g_cascade_best.pt"
+    },
+    "proposed_biomarker": {
+      "display_name": "Proposed SE-ResUNet (Full Cohort N=50)",
+      "category": "2D Hybrid (Proposed)",
+      "parameters": "8,173,157",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Proposed SE-ResUNet (Full Cohort N=50))",
+      "seed44_source": "seed44_metrics/metrics/proposed_biomarker_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/proposed_biomarker_patient_metrics.csv",
+      "seed44_checkpoint": "seed44_metrics/checkpoints/best/proposed_biomarker_best.pt"
+    },
+    "proposed_triage": {
+      "display_name": "Proposed + Uncertainty Triage (Retained N=40)",
+      "category": "Selective Prediction",
+      "parameters": "8,173,157",
+      "seed42_source": "tables/table_a_main_segmentation.csv (row: Proposed + Uncertainty Triage (Retained N=40))",
+      "seed44_source": "seed44_metrics/metrics/proposed_triage_summary.json",
+      "seed44_patient_csv": "seed44_metrics/metrics/proposed_triage_patient_metrics.csv",
+      "seed44_checkpoint": "N/A"
+    }
+  }
+}

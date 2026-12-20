@@ -1,0 +1,19 @@
+{
+  "model_name": "nnformer",
+  "sample_size": 50,
+  "mean_dice_lv": 0.656,
+  "mean_dice_rv": 0.5365,
+  "mean_dice_myo": 0.5733,
+  "mean_dice_foreground": 0.5886,
+  "mean_iou_foreground": 0.4404,
+  "mean_sensitivity": 0.6804,
+  "mean_specificity": 0.9939,
+  "mean_hd95_lv": 54.15,
+  "mean_hd95_rv": 100.14,
+  "mean_hd95_myo": 41.43,
+  "mean_hd95": 65.24,
+  "edv_mae_ml": 48.88,
+  "esv_mae_ml": 33.36,
+  "ef_mae_percent": 10.96,
+  "ef_mean_bias_percent": -4.61
+}

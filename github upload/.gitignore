@@ -1,0 +1,19 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw medical imaging datasets (excluded; download ACDC separately)
+database/
+*.nii
+*.nii.gz
+temp_*
+*.tmp

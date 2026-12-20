@@ -1,0 +1,15 @@
+{
+  "model_name": "nnunet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9183,
+  "mean_dice_rv": 0.8409,
+  "mean_dice_myo": 0.8531,
+  "mean_dice_foreground": 0.8708,
+  "mean_hd95_lv": 4.92,
+  "mean_hd95_rv": 7.01,
+  "mean_hd95_myo": 3.28,
+  "edv_mae_ml": 6.4,
+  "esv_mae_ml": 7.15,
+  "ef_mae_percent": 3.54,
+  "ef_mean_bias_percent": -1.93
+}

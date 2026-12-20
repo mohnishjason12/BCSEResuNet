@@ -1,0 +1,15 @@
+{
+  "model_name": "unet_plus_plus",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9183,
+  "mean_dice_rv": 0.8642,
+  "mean_dice_myo": 0.8703,
+  "mean_dice_foreground": 0.8843,
+  "mean_hd95_lv": 2.42,
+  "mean_hd95_rv": 4.87,
+  "mean_hd95_myo": 2.47,
+  "edv_mae_ml": 9.6,
+  "esv_mae_ml": 7.55,
+  "ef_mae_percent": 3.08,
+  "ef_mean_bias_percent": -0.54
+}

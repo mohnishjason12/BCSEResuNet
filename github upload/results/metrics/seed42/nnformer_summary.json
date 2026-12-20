@@ -1,0 +1,15 @@
+{
+  "model_name": "nnformer",
+  "sample_size": 50,
+  "mean_dice_lv": 0.6794,
+  "mean_dice_rv": 0.5838,
+  "mean_dice_myo": 0.587,
+  "mean_dice_foreground": 0.6167,
+  "mean_hd95_lv": 35.8,
+  "mean_hd95_rv": 66.46,
+  "mean_hd95_myo": 29.66,
+  "edv_mae_ml": 48.61,
+  "esv_mae_ml": 34.65,
+  "ef_mae_percent": 9.54,
+  "ef_mean_bias_percent": -1.75
+}

@@ -1,0 +1,17 @@
+# Model Config: Proposed Biomarker-Calibrated Uncertainty Network
+name: "proposed_biomarker"
+architecture: "Dual-Head SE-ResUNet with Aleatoric Attenuation and Biomarker Calibration"
+dimension: "2D"
+in_channels: 1
+out_channels: 4
+features: [32, 64, 128, 256, 512]
+se_reduction: 16
+dropout_rate: 0.2
+mc_samples: 10
+aleatoric_head: true
+aleatoric_channels: 1
+batch_size: 8
+loss_type: "proposed_biomarker_uncertainty"
+lambda_bio: 0.1
+lambda_phase: 0.05
+phase_tolerance_ml: 5.0

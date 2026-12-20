@@ -1,0 +1,29 @@
+{
+  "model_name": "proposed_ensemble",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9379,
+  "mean_dice_rv": 0.872,
+  "mean_dice_myo": 0.8899,
+  "mean_dice_foreground": 0.8999,
+  "mean_iou_foreground": 0.8261,
+  "mean_sensitivity": 0.8901,
+  "mean_specificity": 0.9991,
+  "mean_hd95_lv": 3.62,
+  "mean_hd95_rv": 6.33,
+  "mean_hd95_myo": 3.02,
+  "mean_hd95": 4.32,
+  "edv_mae_ml": 5.87,
+  "esv_mae_ml": 5.57,
+  "ef_mae_percent": 2.71,
+  "ef_mean_bias_percent": 0.67,
+  "validation_macro_dice": 0.8846986172407114,
+  "validation_selected_weights": {
+    "unet": 0.0,
+    "attention_unet": 0.0,
+    "residual_unet": 0.0,
+    "unet_plus_plus": 0.475,
+    "transunet": 0.0,
+    "g_cascade": 0.475,
+    "proposed_biomarker": 0.05
+  }
+}

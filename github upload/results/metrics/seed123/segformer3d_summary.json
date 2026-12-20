@@ -1,0 +1,19 @@
+{
+  "model_name": "segformer3d",
+  "sample_size": 50,
+  "mean_dice_lv": 0.7748,
+  "mean_dice_rv": 0.6698,
+  "mean_dice_myo": 0.619,
+  "mean_dice_foreground": 0.6879,
+  "mean_iou_foreground": 0.5426,
+  "mean_sensitivity": 0.7343,
+  "mean_specificity": 0.9959,
+  "mean_hd95_lv": 15.15,
+  "mean_hd95_rv": 19.91,
+  "mean_hd95_myo": 16.42,
+  "mean_hd95": 17.16,
+  "edv_mae_ml": 33.06,
+  "esv_mae_ml": 24.85,
+  "ef_mae_percent": 9.46,
+  "ef_mean_bias_percent": -6.15
+}

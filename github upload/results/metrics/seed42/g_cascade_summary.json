@@ -1,0 +1,15 @@
+{
+  "model_name": "g_cascade",
+  "sample_size": 50,
+  "mean_dice_lv": 0.911,
+  "mean_dice_rv": 0.8473,
+  "mean_dice_myo": 0.858,
+  "mean_dice_foreground": 0.8721,
+  "mean_hd95_lv": 3.31,
+  "mean_hd95_rv": 6.68,
+  "mean_hd95_myo": 3.2,
+  "edv_mae_ml": 7.89,
+  "esv_mae_ml": 7.96,
+  "ef_mae_percent": 3.53,
+  "ef_mean_bias_percent": -1.72
+}

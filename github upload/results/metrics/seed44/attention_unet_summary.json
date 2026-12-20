@@ -1,0 +1,19 @@
+{
+  "model_name": "attention_unet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9341,
+  "mean_dice_rv": 0.8756,
+  "mean_dice_myo": 0.881,
+  "mean_dice_foreground": 0.8969,
+  "mean_iou_foreground": 0.8208,
+  "mean_sensitivity": 0.9028,
+  "mean_specificity": 0.9989,
+  "mean_hd95_lv": 3.72,
+  "mean_hd95_rv": 7.59,
+  "mean_hd95_myo": 3.22,
+  "mean_hd95": 4.84,
+  "edv_mae_ml": 6.87,
+  "esv_mae_ml": 6.11,
+  "ef_mae_percent": 2.46,
+  "ef_mean_bias_percent": 1.02
+}

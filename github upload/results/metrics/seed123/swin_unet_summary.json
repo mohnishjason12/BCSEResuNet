@@ -1,0 +1,19 @@
+{
+  "model_name": "swin_unet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.7706,
+  "mean_dice_rv": 0.6714,
+  "mean_dice_myo": 0.689,
+  "mean_dice_foreground": 0.7103,
+  "mean_iou_foreground": 0.5747,
+  "mean_sensitivity": 0.7226,
+  "mean_specificity": 0.9972,
+  "mean_hd95_lv": 21.04,
+  "mean_hd95_rv": 23.68,
+  "mean_hd95_myo": 14.69,
+  "mean_hd95": 19.8,
+  "edv_mae_ml": 21.59,
+  "esv_mae_ml": 20.61,
+  "ef_mae_percent": 10.7,
+  "ef_mean_bias_percent": -8.79
+}

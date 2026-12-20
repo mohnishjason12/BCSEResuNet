@@ -1,0 +1,15 @@
+{
+  "model_name": "transunet",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9086,
+  "mean_dice_rv": 0.8281,
+  "mean_dice_myo": 0.8358,
+  "mean_dice_foreground": 0.8575,
+  "mean_hd95_lv": 2.75,
+  "mean_hd95_rv": 7.34,
+  "mean_hd95_myo": 2.98,
+  "edv_mae_ml": 7.89,
+  "esv_mae_ml": 7.56,
+  "ef_mae_percent": 3.24,
+  "ef_mean_bias_percent": -0.46
+}

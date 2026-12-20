@@ -1,0 +1,44 @@
+# Dataset Configuration: ACDC Automated Cardiac Diagnosis Challenge
+dataset_name: "ACDC"
+num_classes: 4
+
+# Verified Class ID Mapping:
+# 0 = Background
+# 1 = RV (Right Ventricle Cavity)
+# 2 = MYO (Left Ventricular Myocardium)
+# 3 = LV (Left Ventricle Cavity)
+classes:
+  0: "Background"
+  1: "RV"
+  2: "MYO"
+  3: "LV"
+
+foreground_classes: [1, 2, 3]
+
+# Rigid Patient Cohort Splits (Total = 150 patients, zero overlap)
+splits:
+  train_range: [1, 80]     # patient001 through patient080 (80 patients)
+  val_range: [81, 100]     # patient081 through patient100 (20 patients)
+  test_range: [101, 150]   # patient101 through patient150 (50 patients)
+
+# Spatial & Intensity Preprocessing
+preprocessing:
+  spatial_size_2d: [256, 256]
+  spatial_size_3d: [16, 256, 256] # Depth x Height x Width for volumetric models
+  intensity_normalization: "zscore" # (x - mean) / (std + 1e-8) per 3D volume
+  min_intensity_clip_percentile: 0.5
+  max_intensity_clip_percentile: 99.5
+  data_augmentation:
+    random_flip_prob: 0.5
+    random_rotation_prob: 0.5
+    rotation_range_deg: [-15, 15]
+
+# Cardiac Phases
+phases:
+  - "ED" # End-Diastole
+  - "ES" # End-Systole
+
+# Physical Metadata & Unit Conversion
+physical:
+  expected_unit: "mm"
+  voxel_volume_unit: "mL" # mm^3 / 1000.0

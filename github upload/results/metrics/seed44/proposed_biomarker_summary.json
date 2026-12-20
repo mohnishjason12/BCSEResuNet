@@ -1,0 +1,19 @@
+{
+  "model_name": "proposed_biomarker",
+  "sample_size": 50,
+  "mean_dice_lv": 0.9059,
+  "mean_dice_rv": 0.8581,
+  "mean_dice_myo": 0.8518,
+  "mean_dice_foreground": 0.8719,
+  "mean_iou_foreground": 0.7826,
+  "mean_sensitivity": 0.8585,
+  "mean_specificity": 0.9989,
+  "mean_hd95_lv": 2.91,
+  "mean_hd95_rv": 5.56,
+  "mean_hd95_myo": 3.1,
+  "mean_hd95": 3.85,
+  "edv_mae_ml": 10.25,
+  "esv_mae_ml": 12.08,
+  "ef_mae_percent": 5.06,
+  "ef_mean_bias_percent": 4.43
+}

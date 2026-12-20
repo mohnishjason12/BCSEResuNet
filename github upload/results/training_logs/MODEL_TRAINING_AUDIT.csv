@@ -1,0 +1,14 @@
+model_key,display_name,dimension,input_resolution,train_patients,val_patients,test_patients,batch_size,optimizer,initial_lr,weight_decay,lr_scheduler,mixed_precision,burn_in_min_epochs,patience,max_epochs,total_epochs_trained,best_epoch,best_val_dice,total_training_time_min,avg_epoch_duration_sec,training_status,failure_reason,early_stopping_triggered
+unet,Standard 2D U-Net,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,41,0.8626,27.1,22.0,COMPLETED,None,True
+unet_3d,3D U-Net,3D,"(16, 256, 256)",80,20,50,1,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,25,0.7847,22.7,18.4,COMPLETED,None,True
+attention_unet,Attention U-Net,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,25,0.8612,31.2,25.3,COMPLETED,None,True
+unet_plus_plus,U-Net++,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,12,0.8708,83.6,67.8,COMPLETED,None,True
+residual_unet,Residual U-Net,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,16,0.8553,31.5,25.5,COMPLETED,None,True
+nnunet,nnU-Net 2D,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,24,0.8509,30.0,24.3,COMPLETED,None,True
+transunet,TransUNet,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,39,0.8281,22.9,18.6,COMPLETED,None,True
+swin_unet,Swin-Unet,3D,"(16, 256, 256)",80,20,50,1,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,32,0.6895,34.7,28.1,COMPLETED,None,True
+unetr,UNETR 3D,3D,"(16, 256, 256)",80,20,50,1,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,36,0.6483,32.2,26.1,COMPLETED,None,True
+nnformer,nnFormer 3D,3D,"(16, 256, 256)",80,20,50,1,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,36,0.5796,16.0,13.0,COMPLETED,None,True
+segformer3d,SegFormer3D,3D,"(16, 256, 256)",80,20,50,1,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,31,0.6449,11.0,9.0,COMPLETED,None,True
+g_cascade,G-CASCADE,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,20,0.8668,140.6,114.0,COMPLETED,None,True
+proposed_biomarker,Proposed Biomarker SE-ResUNet,2D,"(256, 256)",80,20,50,8,AdamW,0.0001,1e-05,CosineAnnealingLR (T_max=100),torch.cuda.amp.GradScaler (fp16),60,15,100,74,19,0.8548,35.4,28.7,COMPLETED,None,True

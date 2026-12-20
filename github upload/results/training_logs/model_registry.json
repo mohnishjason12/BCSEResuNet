@@ -1,0 +1,188 @@
+{
+  "unet": {
+    "name": "unet",
+    "dimension": "2D",
+    "description": "Standard 2D U-Net baseline (Ronneberger et al. 2015)",
+    "parameters": 7762564,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "unet_3d": {
+    "name": "unet_3d",
+    "dimension": "3D",
+    "description": "Standard 3D U-Net baseline (\u00c7i\u00e7ek et al. 2016)",
+    "parameters": 5646436,
+    "input_shape": [
+      1,
+      1,
+      16,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 16, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "attention_unet": {
+    "name": "attention_unet",
+    "dimension": "2D",
+    "description": "Attention U-Net baseline with gating (Oktay et al. 2018)",
+    "parameters": 7851296,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "unet_plus_plus": {
+    "name": "unet_plus_plus",
+    "dimension": "2D",
+    "description": "Nested Dense U-Net++ baseline (Zhou et al. 2018)",
+    "parameters": 9159204,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "residual_unet": {
+    "name": "residual_unet",
+    "dimension": "2D",
+    "description": "Residual U-Net baseline (Zhang et al. 2018)",
+    "parameters": 8113700,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "nnunet": {
+    "name": "nnunet",
+    "dimension": "2D",
+    "description": "Self-configuring plain-conv nnU-Net baseline (Isensee et al. 2021)",
+    "parameters": 7765028,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "transunet": {
+    "name": "transunet",
+    "dimension": "2D",
+    "description": "Hybrid CNN-Transformer TransUNet baseline (Chen et al. 2021)",
+    "parameters": 4324388,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "swin_unet": {
+    "name": "swin_unet",
+    "dimension": "2D",
+    "description": "Pure Transformer Swin-Unet baseline (Cao et al. 2022)",
+    "parameters": 27066388,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "unetr": {
+    "name": "unetr",
+    "dimension": "3D",
+    "description": "Volumetric UNETR 3D Transformer baseline (Hatamizadeh et al. 2022)",
+    "parameters": 10438404,
+    "input_shape": [
+      1,
+      1,
+      16,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 16, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "nnformer": {
+    "name": "nnformer",
+    "dimension": "3D",
+    "description": "3D nnFormer Interleaved Local-Global Transformer baseline (Zhou et al. 2023)",
+    "parameters": 596132,
+    "input_shape": [
+      1,
+      1,
+      16,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 16, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "segformer3d": {
+    "name": "segformer3d",
+    "dimension": "3D",
+    "description": "Hierarchical SegFormer3D baseline (Xie et al. 2021)",
+    "parameters": 1065188,
+    "input_shape": [
+      1,
+      1,
+      16,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 16, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "g_cascade": {
+    "name": "g_cascade",
+    "dimension": "2D",
+    "description": "G-CASCADE Gated Axial Attention baseline (Rahman & Marculescu 2023)",
+    "parameters": 2714692,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "[1, 4, 256, 256]",
+    "status": "VERIFIED_READY"
+  },
+  "proposed_biomarker": {
+    "name": "proposed_biomarker",
+    "dimension": "2D",
+    "description": "Proposed Dual-Head SE-ResUNet with Aleatoric Uncertainty & MC Dropout",
+    "parameters": 8173157,
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": "Logits: [1, 4, 256, 256], LogVar: [1, 1, 256, 256]",
+    "status": "VERIFIED_READY"
+  }
+}

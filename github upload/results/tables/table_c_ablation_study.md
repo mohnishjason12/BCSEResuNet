@@ -1,0 +1,6 @@
+| Variant                         | Evaluation Cohort                   | SE Attention   | Biomarker Head   | Uncertainty Head   | Selective Triage       |   Mean Dice |   LVEF MAE (%) | Provenance                    |
+|:--------------------------------|:------------------------------------|:---------------|:-----------------|:-------------------|:-----------------------|------------:|---------------:|:------------------------------|
+| Baseline (Standard 2D U-Net)    | Full Test Set (N=50)                | No             | No               | No                 | No                     |      0.8689 |           3.88 | EMPIRICAL (Seed 42)           |
+| Proposed Model (SE-ResUNet)     | Full Test Set (N=50)                | Yes            | Warmup Bypassed  | Yes                | No                     |      0.8718 |           3.61 | EMPIRICAL (Seed 42)           |
+| Proposed + Uncertainty Triage   | Retained Subset (N=40, tau<=0.1094) | Yes            | Warmup Bypassed  | Yes                | Yes (Top 20% Referred) |      0.889  |           2.92 | EMPIRICAL (Calibrated Triage) |
+| Rejected Scans (Human Referral) | Excluded Subset (N=10, tau>0.1094)  | Yes            | Warmup Bypassed  | Yes                | Referred to Expert     |      0.8029 |           6.34 | EMPIRICAL (Failure Control)   |
